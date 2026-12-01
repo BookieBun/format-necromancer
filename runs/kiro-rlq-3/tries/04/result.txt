@@ -1,0 +1,6 @@
+Try 4 of 40 (not an attempt; nothing is judged)
+parses 11 of 14 training files; writes back exactly: 11
+  rlq_002.rlq: EndOfStreamError: requested 101 bytes, but only 77 bytes available (while reading LengthPrefixedString.text)
+  rlq_003.rlq: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc7 in position 3: invalid continuation byte (while reading LengthPrefixedString.text)
+  rlq_005.rlq: EndOfStreamError: requested 8 bytes, but only 4 bytes available (while reading Type8Record.timestamp)
+rlq_002.rlq did not parse, so no fields are shown for it.

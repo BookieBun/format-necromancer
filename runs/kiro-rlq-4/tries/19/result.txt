@@ -1,0 +1,22 @@
+Try 19 of 40 (not an attempt; nothing is judged)
+parses 14 of 14 training files; writes back exactly: 14
+rlq_007.rlq, 120 bytes: undeclared 1%, bounded 42%, typed 53%, magic 3%
+Every read, by position (raw values show their first 16 bytes):
+  0x00000-0x00004  Rlq.magic = 52 4c 51 07  (magic)
+  0x00004-0x00006  Rlq.version = 2  (typed)
+  0x00006-0x00008  Rlq.format_type = 0  (typed)
+  0x00008-0x0000c  Rlq.entry_count = 2  (typed)
+  0x0000c-0x00010  Rlq.table_offset = 84  (typed)
+  0x00010-0x00018  Rlq.timestamp = 1700000007000  (typed)
+  0x00018-0x0001c  Rlq.metadata_count = 0  (typed)
+  0x0001c-0x00020  Rlq.header_hash = 1994699365  (typed)
+  0x00020-0x00053  ChunkPayload.payload_data = 09 63 6f 62 61 72 63 6f c3 a9 21 63 65 64 70 6f ...  (bounded)
+  0x00054-0x00058  DirectoryEntry.entry_id = 1  (typed)
+  0x00058-0x0005c  DirectoryEntry.chunk_offset = 32  (typed)
+  0x0005c-0x00060  DirectoryEntry.chunk_length = 51  (typed)
+  0x00060-0x00064  DirectoryEntry.chunk_flags = 5  (typed)
+  0x00064-0x00068  DirectoryEntry.entry_id = 2  (typed)
+  0x00068-0x0006c  DirectoryEntry.chunk_offset = 84  (typed)
+  0x0006c-0x00070  DirectoryEntry.chunk_length = 0  (typed)
+  0x00070-0x00074  DirectoryEntry.chunk_flags = 0  (typed)
+  0x00074-0x00078  DirectoryTable.file_checksum = 280072069  (typed)

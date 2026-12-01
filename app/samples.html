@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="necro-token" content="{{TOKEN}}">
+<title>Samples · Format Necromancer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/nav.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+{{NAV}}
+<main>
+<header class="page-head">
+  <h1>Samples</h1>
+  <p>Choose the files a schema is written from, and set some aside that its author never sees.</p>
+</header>
+
+<section aria-labelledby="current-title">
+  <h2 id="current-title">This session</h2>
+  <div id="current"><p class="quiet">Loading…</p></div>
+</section>
+
+<section aria-labelledby="earlier-title">
+  <h2 id="earlier-title">Earlier sessions</h2>
+  <p class="small quiet">Choose one to make it the session the checks and the agent use again.</p>
+  <ul class="history" id="sessions"></ul>
+</section>
+
+<section aria-labelledby="own-title" data-full-only>
+  <h2 id="own-title">Start from your own files</h2>
+  <p>Pick at least five files of one format. They stay on this computer and are copied into the <code>sessions</code> folder. A shuffle chosen by the seed decides which files are held back.</p>
+  <label class="drop" id="drop">
+    <input type="file" id="files" multiple>
+    <strong>Drop sample files here</strong>
+    <span class="quiet">or click to choose them</span>
+  </label>
+  <p class="chosen" id="chosen"></p>
+  <div class="row">
+    <label>Hold back <input type="number" id="hold" min="3" value="3"> files for testing</label>
+    <label>Shuffle seed <input type="number" id="seed" min="0" value="0"></label>
+  </div>
+  <button id="upload" disabled>Start a session with these files</button>
+</section>
+
+<section aria-labelledby="example-title" data-full-only>
+  <h2 id="example-title">Or use an invented test format</h2>
+  <p>These formats were made up to test the checks, so no model has seen them before. Each comes with schemas to try, right and wrong.</p>
+  <fieldset class="choices" id="examples"><legend>Test format</legend></fieldset>
+  <button id="use-example">Start a session with this format</button>
+</section>
+
+<p class="status" id="status" aria-live="polite"></p>
+<p class="small quiet" data-full-only>Starting a session makes it the one the checks and the agent use. Earlier sessions stay in the <code>sessions</code> folder.</p>
+</main>
+<script src="/static/app.js"></script>
+<script src="/static/samples.js"></script>
+</body>
+</html>

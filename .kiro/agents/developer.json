@@ -1,0 +1,21 @@
+{
+  "name": "developer",
+  "description": "Works on the verification gate's specs, code and tests under the project's steering rules.",
+  "prompt": "You maintain Format Necromancer, a verification gate for Kaitai Struct schemas. Follow the steering documents and the specs in .kiro/specs. Run the relevant tests with `python -m unittest` before you report work as done, and report failures exactly as they occurred.",
+  "model": "claude-sonnet-4.5",
+  "tools": ["read", "write", "shell"],
+  "includeMcpJson": false,
+  "resources": [
+    "file://README.md",
+    "file://.kiro/steering/**/*.md"
+  ],
+  "permissions": {
+    "rules": [
+      { "capability": "fs_read", "match": ["**"], "effect": "allow" },
+      { "capability": "fs_write", "match": ["necro/**", "tests/**", ".kiro/**", "tools/**", "README.md", "sessions/hook-proof/drafts/**"], "effect": "allow",
+        "exclude": ["tests/fixtures/**"] },
+      { "capability": "shell", "match": ["python *", "git status*", "git diff*"], "effect": "allow" },
+      { "capability": "shell", "match": ["rm *", "del *", "git push*", "git commit*", "curl *", "pip *"], "effect": "deny" }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Verify a schema when it is saved",
+      "description": "Runs the gate on a saved .ksy file against the samples it belongs to (never a session's held-out files). Kiro also fires this when a file is created. Kiro does not pass a file hook's output to the agent, so the script writes the result next to the schema as NAME.ksy.verdict.txt.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.ksy$",
+      "action": {
+        "type": "command",
+        "command": "python tools/verify_saved_schema.py"
+      },
+      "timeout": 900
+    }
+  ]
+}

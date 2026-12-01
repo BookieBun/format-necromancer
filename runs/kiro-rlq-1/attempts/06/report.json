@@ -1,0 +1,561 @@
+{
+ "schema": "<repo>\\sessions\\kiro-rlq-1\\attempts\\06\\schema.ksy",
+ "schema_sha256": "352e11eee6d5e72f5e0926a7e464c051ba9568b7651b51500b8d55394a46a261",
+ "stages": [
+  {
+   "id": "G1",
+   "name": "compile",
+   "status": "pass",
+   "detail": []
+  },
+  {
+   "id": "G2",
+   "name": "parse training files",
+   "status": "pass",
+   "detail": []
+  },
+  {
+   "id": "G3",
+   "name": "byte-exact round trip",
+   "status": "pass",
+   "detail": []
+  },
+  {
+   "id": "G4",
+   "name": "byte accounting",
+   "status": "fail",
+   "detail": [
+    "rlq_001.rlq: 28 of 160 bytes are covered only by data with no parsed boundary (raw or repeated to the end), first at offset 128",
+    "rlq_002.rlq: 44 of 596 bytes are covered only by data with no parsed boundary (raw or repeated to the end), first at offset 548",
+    "rlq_003.rlq: 60 of 980 bytes are covered only by data with no parsed boundary (raw or repeated to the end), first at offset 916",
+    "rlq_004.rlq: 44 of 1212 bytes are covered only by data with no parsed boundary (raw or repeated to the end), first at offset 1164",
+    "rlq_005.rlq: 60 of 324 bytes are covered only by data with no parsed boundary (raw or repeated to the end), first at offset 260",
+    "rlq_006.rlq: 60 of 1580 bytes are covered only by data with no parsed boundary (raw or repeated to the end), first at offset 1516",
+    "rlq_007.rlq: 28 of 120 bytes are covered only by data with no parsed boundary (raw or repeated to the end), first at offset 88",
+    "rlq_008.rlq: 44 of 4524 bytes are covered only by data with no parsed boundary (raw or repeated to the end), first at offset 4476",
+    "rlq_009.rlq: 44 of 1076 bytes are covered only by data with no parsed boundary (raw or repeated to the end), first at offset 1028",
+    "rlq_010.rlq: 60 of 1748 bytes are covered only by data with no parsed boundary (raw or repeated to the end), first at offset 1684",
+    "rlq_011.rlq: 44 of 896 bytes are covered only by data with no parsed boundary (raw or repeated to the end), first at offset 848",
+    "rlq_012.rlq: 28 of 1336 bytes are covered only by data with no parsed boundary (raw or repeated to the end), first at offset 1304",
+    "rlq_013.rlq: 44 of 900 bytes are covered only by data with no parsed boundary (raw or repeated to the end), first at offset 852",
+    "rlq_014.rlq: 60 of 1676 bytes are covered only by data with no parsed boundary (raw or repeated to the end), first at offset 1612"
+   ]
+  },
+  {
+   "id": "G5",
+   "name": "held-out files",
+   "status": "not_run",
+   "detail": [
+    "held-out files are not opened until all training stages pass"
+   ]
+  },
+  {
+   "id": "G6",
+   "name": "layout perturbation",
+   "status": "not_run",
+   "detail": [
+    "not attempted until all training stages pass"
+   ]
+  }
+ ],
+ "files": {
+  "train": [
+   {
+    "name": "rlq_001.rlq",
+    "sha256": "e898e0e9dacacc13c7749c2ded998bef9e75ba4a4192a345fc74c287762bd2e2",
+    "engine_error": null,
+    "parse": {
+     "ok": true,
+     "error": null
+    },
+    "roundtrip": {
+     "ok": true,
+     "error": null
+    },
+    "bytes": {
+     "size": 160,
+     "counts": {
+      "undeclared": 0,
+      "unbounded": 28,
+      "bounded": 96,
+      "fixed": 0,
+      "typed": 30,
+      "magic": 6
+     },
+     "overlapping": 4,
+     "undeclared_nonzero": 0,
+     "first_undeclared_nonzero": null,
+     "first_unbounded": 128
+    }
+   },
+   {
+    "name": "rlq_002.rlq",
+    "sha256": "a5a9eab1e8405f19fb052b257054377ac97b8e255b66fa8f418530f8c630f0d7",
+    "engine_error": null,
+    "parse": {
+     "ok": true,
+     "error": null
+    },
+    "roundtrip": {
+     "ok": true,
+     "error": null
+    },
+    "bytes": {
+     "size": 596,
+     "counts": {
+      "undeclared": 0,
+      "unbounded": 44,
+      "bounded": 516,
+      "fixed": 0,
+      "typed": 30,
+      "magic": 6
+     },
+     "overlapping": 4,
+     "undeclared_nonzero": 0,
+     "first_undeclared_nonzero": null,
+     "first_unbounded": 548
+    }
+   },
+   {
+    "name": "rlq_003.rlq",
+    "sha256": "4d9d6db45d3ae240b593cbf5461a7b7dc17fad64909981a028054d0cc087b06d",
+    "engine_error": null,
+    "parse": {
+     "ok": true,
+     "error": null
+    },
+    "roundtrip": {
+     "ok": true,
+     "error": null
+    },
+    "bytes": {
+     "size": 980,
+     "counts": {
+      "undeclared": 0,
+      "unbounded": 60,
+      "bounded": 884,
+      "fixed": 0,
+      "typed": 30,
+      "magic": 6
+     },
+     "overlapping": 4,
+     "undeclared_nonzero": 0,
+     "first_undeclared_nonzero": null,
+     "first_unbounded": 916
+    }
+   },
+   {
+    "name": "rlq_004.rlq",
+    "sha256": "277b0e970887589b26603ceda61923f4d477aa5f41b6d2ff295351545e3e5afd",
+    "engine_error": null,
+    "parse": {
+     "ok": true,
+     "error": null
+    },
+    "roundtrip": {
+     "ok": true,
+     "error": null
+    },
+    "bytes": {
+     "size": 1212,
+     "counts": {
+      "undeclared": 0,
+      "unbounded": 44,
+      "bounded": 1132,
+      "fixed": 0,
+      "typed": 30,
+      "magic": 6
+     },
+     "overlapping": 4,
+     "undeclared_nonzero": 0,
+     "first_undeclared_nonzero": null,
+     "first_unbounded": 1164
+    }
+   },
+   {
+    "name": "rlq_005.rlq",
+    "sha256": "475111b27bb21efac56bf42e32486e8ee46495c6c960c925afcd618dbc0aebe2",
+    "engine_error": null,
+    "parse": {
+     "ok": true,
+     "error": null
+    },
+    "roundtrip": {
+     "ok": true,
+     "error": null
+    },
+    "bytes": {
+     "size": 324,
+     "counts": {
+      "undeclared": 0,
+      "unbounded": 60,
+      "bounded": 228,
+      "fixed": 0,
+      "typed": 30,
+      "magic": 6
+     },
+     "overlapping": 4,
+     "undeclared_nonzero": 0,
+     "first_undeclared_nonzero": null,
+     "first_unbounded": 260
+    }
+   },
+   {
+    "name": "rlq_006.rlq",
+    "sha256": "789dc33038e2c9f9626d6f7c202aa7b920dd03294f8bd12695166f25b7d3b2fc",
+    "engine_error": null,
+    "parse": {
+     "ok": true,
+     "error": null
+    },
+    "roundtrip": {
+     "ok": true,
+     "error": null
+    },
+    "bytes": {
+     "size": 1580,
+     "counts": {
+      "undeclared": 0,
+      "unbounded": 60,
+      "bounded": 1484,
+      "fixed": 0,
+      "typed": 30,
+      "magic": 6
+     },
+     "overlapping": 4,
+     "undeclared_nonzero": 0,
+     "first_undeclared_nonzero": null,
+     "first_unbounded": 1516
+    }
+   },
+   {
+    "name": "rlq_007.rlq",
+    "sha256": "fc0c1178a66c6bfd400cd4f3e7ca763118fbf8dbe6e989dd441c4c829f1587a2",
+    "engine_error": null,
+    "parse": {
+     "ok": true,
+     "error": null
+    },
+    "roundtrip": {
+     "ok": true,
+     "error": null
+    },
+    "bytes": {
+     "size": 120,
+     "counts": {
+      "undeclared": 0,
+      "unbounded": 28,
+      "bounded": 56,
+      "fixed": 0,
+      "typed": 30,
+      "magic": 6
+     },
+     "overlapping": 4,
+     "undeclared_nonzero": 0,
+     "first_undeclared_nonzero": null,
+     "first_unbounded": 88
+    }
+   },
+   {
+    "name": "rlq_008.rlq",
+    "sha256": "ccdc03b84edfd4d4c3ea1d59974f5946454171ee80f671e72b8de6fad4bedfc4",
+    "engine_error": null,
+    "parse": {
+     "ok": true,
+     "error": null
+    },
+    "roundtrip": {
+     "ok": true,
+     "error": null
+    },
+    "bytes": {
+     "size": 4524,
+     "counts": {
+      "undeclared": 0,
+      "unbounded": 44,
+      "bounded": 4444,
+      "fixed": 0,
+      "typed": 30,
+      "magic": 6
+     },
+     "overlapping": 4,
+     "undeclared_nonzero": 0,
+     "first_undeclared_nonzero": null,
+     "first_unbounded": 4476
+    }
+   },
+   {
+    "name": "rlq_009.rlq",
+    "sha256": "d613c9f49a8b3a9d11f193e71768957bfc56a5752b5f66c114f7febcd953ea19",
+    "engine_error": null,
+    "parse": {
+     "ok": true,
+     "error": null
+    },
+    "roundtrip": {
+     "ok": true,
+     "error": null
+    },
+    "bytes": {
+     "size": 1076,
+     "counts": {
+      "undeclared": 0,
+      "unbounded": 44,
+      "bounded": 996,
+      "fixed": 0,
+      "typed": 30,
+      "magic": 6
+     },
+     "overlapping": 4,
+     "undeclared_nonzero": 0,
+     "first_undeclared_nonzero": null,
+     "first_unbounded": 1028
+    }
+   },
+   {
+    "name": "rlq_010.rlq",
+    "sha256": "a1d7d41426383dfda76fd93603d41303601ca38d7c4c7eacf50ed5c191665d78",
+    "engine_error": null,
+    "parse": {
+     "ok": true,
+     "error": null
+    },
+    "roundtrip": {
+     "ok": true,
+     "error": null
+    },
+    "bytes": {
+     "size": 1748,
+     "counts": {
+      "undeclared": 0,
+      "unbounded": 60,
+      "bounded": 1652,
+      "fixed": 0,
+      "typed": 30,
+      "magic": 6
+     },
+     "overlapping": 4,
+     "undeclared_nonzero": 0,
+     "first_undeclared_nonzero": null,
+     "first_unbounded": 1684
+    }
+   },
+   {
+    "name": "rlq_011.rlq",
+    "sha256": "fe4fec8774e568fa9b959a30f93cbad91969e1e0060ecf6b595fdca826de6230",
+    "engine_error": null,
+    "parse": {
+     "ok": true,
+     "error": null
+    },
+    "roundtrip": {
+     "ok": true,
+     "error": null
+    },
+    "bytes": {
+     "size": 896,
+     "counts": {
+      "undeclared": 0,
+      "unbounded": 44,
+      "bounded": 816,
+      "fixed": 0,
+      "typed": 30,
+      "magic": 6
+     },
+     "overlapping": 4,
+     "undeclared_nonzero": 0,
+     "first_undeclared_nonzero": null,
+     "first_unbounded": 848
+    }
+   },
+   {
+    "name": "rlq_012.rlq",
+    "sha256": "9b1997287d8dfd3d1fa226957c79911a349c0756de73ac21ef77e9fe7894d21a",
+    "engine_error": null,
+    "parse": {
+     "ok": true,
+     "error": null
+    },
+    "roundtrip": {
+     "ok": true,
+     "error": null
+    },
+    "bytes": {
+     "size": 1336,
+     "counts": {
+      "undeclared": 0,
+      "unbounded": 28,
+      "bounded": 1272,
+      "fixed": 0,
+      "typed": 30,
+      "magic": 6
+     },
+     "overlapping": 4,
+     "undeclared_nonzero": 0,
+     "first_undeclared_nonzero": null,
+     "first_unbounded": 1304
+    }
+   },
+   {
+    "name": "rlq_013.rlq",
+    "sha256": "bb2acea74341f1131af0a67e2110a2a802564d0f0cddd8cbb201d05ea6596c4e",
+    "engine_error": null,
+    "parse": {
+     "ok": true,
+     "error": null
+    },
+    "roundtrip": {
+     "ok": true,
+     "error": null
+    },
+    "bytes": {
+     "size": 900,
+     "counts": {
+      "undeclared": 0,
+      "unbounded": 44,
+      "bounded": 820,
+      "fixed": 0,
+      "typed": 30,
+      "magic": 6
+     },
+     "overlapping": 4,
+     "undeclared_nonzero": 0,
+     "first_undeclared_nonzero": null,
+     "first_unbounded": 852
+    }
+   },
+   {
+    "name": "rlq_014.rlq",
+    "sha256": "de5edb1deff14884f7086bd4451f2a88dcc944d4a80485483357a6116a80adc2",
+    "engine_error": null,
+    "parse": {
+     "ok": true,
+     "error": null
+    },
+    "roundtrip": {
+     "ok": true,
+     "error": null
+    },
+    "bytes": {
+     "size": 1676,
+     "counts": {
+      "undeclared": 0,
+      "unbounded": 60,
+      "bounded": 1580,
+      "fixed": 0,
+      "typed": 30,
+      "magic": 6
+     },
+     "overlapping": 4,
+     "undeclared_nonzero": 0,
+     "first_undeclared_nonzero": null,
+     "first_unbounded": 1612
+    }
+   }
+  ],
+  "heldout": []
+ },
+ "limitations": [
+  "A schema that passes has passed these checks; that does not make it correct.",
+  "Fields whose values never vary across the samples cannot be told apart from their neighbours.",
+  "A schema that locates every region but leaves their contents as sized raw bytes can pass.",
+  "Perturbation assumes offsets counted from the start of the file and regions that may be padded and reordered; a format that forbids this will be rejected wrongly.",
+  "Perturbed files keep their old checksums.",
+  "Checksums are read as plain numbers and are not verified.",
+  "Time and memory limits are not a security sandbox; only verify schemas you are willing to execute."
+ ],
+ "train_totals": {
+  "bytes": 17128,
+  "counts": {
+   "undeclared": 0,
+   "unbounded": 648,
+   "bounded": 15976,
+   "fixed": 0,
+   "typed": 420,
+   "magic": 84
+  }
+ },
+ "fields": {
+  "count": 11,
+  "rows": [
+   {
+    "field": "Rlq.data_blob",
+    "reads": 14,
+    "bytes": 15976,
+    "kind": "bounded",
+    "read_as": "bytes"
+   },
+   {
+    "field": "MetadataFooter.variable_records",
+    "reads": 14,
+    "bytes": 368,
+    "kind": "unbounded",
+    "read_as": "bytes"
+   },
+   {
+    "field": "MetadataFooter.fixed_header",
+    "reads": 84,
+    "bytes": 336,
+    "kind": "unbounded",
+    "read_as": "u4le"
+   },
+   {
+    "field": "Rlq.timestamp",
+    "reads": 14,
+    "bytes": 112,
+    "kind": "typed",
+    "read_as": "u8le"
+   },
+   {
+    "field": "Rlq.magic",
+    "reads": 14,
+    "bytes": 84,
+    "kind": "magic",
+    "read_as": "bytes"
+   },
+   {
+    "field": "MetadataFooter.checksum",
+    "reads": 14,
+    "bytes": 56,
+    "kind": "typed",
+    "read_as": "u4le"
+   },
+   {
+    "field": "Rlq.checksum_header",
+    "reads": 14,
+    "bytes": 56,
+    "kind": "typed",
+    "read_as": "u4le"
+   },
+   {
+    "field": "Rlq.data_type",
+    "reads": 14,
+    "bytes": 56,
+    "kind": "typed",
+    "read_as": "u4le"
+   },
+   {
+    "field": "Rlq.entry_count",
+    "reads": 14,
+    "bytes": 56,
+    "kind": "typed",
+    "read_as": "u4le"
+   },
+   {
+    "field": "Rlq.metadata_offset",
+    "reads": 14,
+    "bytes": 56,
+    "kind": "typed",
+    "read_as": "u4le"
+   },
+   {
+    "field": "Rlq.format_flags",
+    "reads": 14,
+    "bytes": 28,
+    "kind": "typed",
+    "read_as": "u2le"
+   }
+  ]
+ },
+ "verdict": "REJECT"
+}

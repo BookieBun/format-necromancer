@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="necro-token" content="{{TOKEN}}">
+<title>Verification · Format Necromancer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/nav.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+{{NAV}}
+<main>
+<header class="page-head">
+  <h1>Verification</h1>
+  <p>Run the six checks on a schema and watch each one decide.</p>
+</header>
+
+<section aria-labelledby="schema-title">
+  <h2 id="schema-title">Choose a schema</h2>
+  <p id="session-line" class="quiet">Loading…</p>
+  <fieldset class="choices" id="schemas"><legend>Schema to check</legend></fieldset>
+  <div id="own" hidden data-full-only>
+    <p><label>Open a <code>.ksy</code> file: <input type="file" id="ksy" accept=".ksy,.yaml,.yml,text/plain"></label></p>
+    <label for="text" class="quiet small">or paste the schema here</label>
+    <textarea id="text" spellcheck="false" placeholder="meta:&#10;  id: my_format&#10;seq:&#10;  - id: magic&#10;    contents: ..."></textarea>
+  </div>
+  <div class="row">
+    <button id="run">Run the six checks</button>
+    <span class="small quiet">The schema runs as code on this computer. Held-out files are opened only if checks 2 to 4 pass.</span>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="checks-title">
+  <h2 id="checks-title">The checks</h2>
+  <p id="checked" class="quiet">No schema checked yet.</p>
+  <ol class="ledger" id="ledger"></ol>
+  <div class="verdict" aria-live="polite">
+    <span class="stamp" id="stamp" hidden></span>
+    <p id="meaning"></p>
+  </div>
+</section>
+
+<section aria-labelledby="bytes-title" id="bytes-section" hidden>
+  <h2 id="bytes-title">How the bytes were read</h2>
+  <p>Every byte of every file, by the most specific way the schema read it.</p>
+  <div class="bars" id="bars"></div>
+  <ul class="key" id="key"></ul>
+  <details id="files-details">
+    <summary>Each file</summary>
+    <div class="scroll" id="files"></div>
+  </details>
+</section>
+
+<section aria-labelledby="raw-title" id="raw-section" hidden>
+  <h2 id="raw-title">What the raw data is</h2>
+  <p>Raw reads have a known length but no described content. All-zero runs are padding; anything else is data the schema leaves unexplained. Entropy is a rough hint only: low-entropy data can still be values.</p>
+  <div class="scroll"><table class="fields">
+    <thead><tr><th>Field</th><th class="num">Bytes</th><th class="num">Share of bytes</th><th class="num">Zero bytes</th><th class="num">Entropy, bits per byte</th><th>Reading</th></tr></thead>
+    <tbody id="raw"></tbody>
+  </table></div>
+  <p class="small quiet" id="raw-note"></p>
+</section>
+
+<section aria-labelledby="history-title">
+  <h2 id="history-title">Earlier checks in this session</h2>
+  <ul class="history" id="history"></ul>
+</section>
+</main>
+<script src="/static/app.js"></script>
+<script src="/static/checks.js"></script>
+<script src="/static/verify.js"></script>
+</body>
+</html>

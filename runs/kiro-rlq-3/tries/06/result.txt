@@ -1,0 +1,16 @@
+Try 6 of 40 (not an attempt; nothing is judged)
+parses 1 of 14 training files; writes back exactly: 1
+  rlq_001.rlq: EndOfStreamError: requested 111 bytes, but only 56 bytes available (while reading LengthPrefixedItem.data)
+  rlq_002.rlq: EndOfStreamError: requested 227 bytes, but only 72 bytes available (while reading LengthPrefixedItem.data)
+  rlq_003.rlq: EndOfStreamError: requested 182 bytes, but only 34 bytes available (while reading LengthPrefixedItem.data)
+  rlq_004.rlq: EndOfStreamError: requested 77 bytes, but only 46 bytes available (while reading LengthPrefixedItem.data)
+  rlq_005.rlq: EndOfStreamError: requested 177 bytes, but only 90 bytes available (while reading LengthPrefixedItem.data)
+  rlq_006.rlq: EndOfStreamError: requested 129 bytes, but only 4 bytes available (while reading LengthPrefixedItem.data)
+  rlq_008.rlq: EndOfStreamError: requested 104 bytes, but only 52 bytes available (while reading LengthPrefixedItem.data)
+  rlq_009.rlq: EndOfStreamError: requested 123 bytes, but only 52 bytes available (while reading LengthPrefixedItem.data)
+  rlq_010.rlq: EndOfStreamError: requested 140 bytes, but only 40 bytes available (while reading LengthPrefixedItem.data)
+  rlq_011.rlq: EndOfStreamError: requested 169 bytes, but only 151 bytes available (while reading LengthPrefixedItem.data)
+  rlq_012.rlq: EndOfStreamError: requested 138 bytes, but only 36 bytes available (while reading LengthPrefixedItem.data)
+  rlq_013.rlq: EndOfStreamError: requested 248 bytes, but only 230 bytes available (while reading LengthPrefixedItem.data)
+  rlq_014.rlq: EndOfStreamError: requested 253 bytes, but only 107 bytes available (while reading LengthPrefixedItem.data)
+rlq_001.rlq did not parse, so no fields are shown for it.

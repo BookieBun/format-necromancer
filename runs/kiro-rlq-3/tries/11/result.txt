@@ -1,0 +1,2 @@
+Try 11 of 40 (not an attempt; nothing is judged)
+does not compile: error: expected string, got Map(switch-on -> entry.length % 4 == 0, cases -> Map(true -> u4_array, false -> byte_data)) (class scala.collection.immutable.Map$Map2)

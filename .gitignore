@@ -1,0 +1,9 @@
+.tools/
+__pycache__/
+*.pyc
+build/
+demo/site/
+sessions/
+format-necromancer-planning/
+.kiro/hook-runs.log
+*.ksy.verdict.txt

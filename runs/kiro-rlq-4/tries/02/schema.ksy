@@ -1,0 +1,40 @@
+meta:
+  id: rlq
+  endian: le
+  bit-endian: le
+seq:
+  - id: magic
+    contents: [0x52, 0x4c, 0x51, 0x07]
+  - id: version
+    type: u2
+  - id: format_type
+    type: u2
+  - id: entry_count
+    type: u4
+  - id: table_offset
+    type: u4
+  - id: timestamp
+    type: u8
+  - id: data_count
+    type: u4
+  - id: checksum1
+    type: u4
+  - id: data_section
+    size: table_offset - 32
+  - id: table_entries
+    type: table_entry
+    repeat: expr
+    repeat-expr: entry_count
+  - id: checksum
+    type: u4
+types:
+  table_entry:
+    seq:
+      - id: entry_id
+        type: u4
+      - id: offset
+        type: u4
+      - id: size
+        type: u4
+      - id: flags
+        type: u4

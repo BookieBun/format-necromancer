@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="necro-token" content="{{TOKEN}}">
+<title>Agent · Format Necromancer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/nav.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+{{NAV}}
+<main>
+<header class="page-head">
+  <h1>Agent</h1>
+  <p>Watch an agent study the training files and revise its schema against the checks.</p>
+</header>
+
+<section aria-labelledby="run-title">
+  <h2 id="run-title">This run</h2>
+  <p id="summary" class="quiet">Loading…</p>
+  <div id="start" hidden>
+    <p>The agent runs in Kiro. Open a new PowerShell window in the <code>format-necromancer</code> folder and start it:</p>
+    <pre class="command">kiro-cli chat --v3 --agent schema-proposer</pre>
+    <p>Then ask it: <code>Infer the schema for the current samples.</code></p>
+    <p class="small quiet">It can list, compare and view the training files and submit schemas, nothing else. Each submission is checked on the training files only. This page updates as it works.</p>
+  </div>
+  <p id="next"></p>
+  <p class="status" id="status" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="timeline-title">
+  <h2 id="timeline-title">What it did</h2>
+  <ol class="timeline" id="timeline"></ol>
+</section>
+</main>
+<script src="/static/app.js"></script>
+<script src="/static/agent.js"></script>
+</body>
+</html>

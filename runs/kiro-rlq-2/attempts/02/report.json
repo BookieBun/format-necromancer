@@ -1,0 +1,270 @@
+{
+ "schema": "<repo>\\sessions\\kiro-rlq-2\\attempts\\02\\schema.ksy",
+ "schema_sha256": "b62bf831717dd52e6c5d401e78a1ca83579944bb7c548c2acc8c0434fa5c86cb",
+ "stages": [
+  {
+   "id": "G1",
+   "name": "compile",
+   "status": "pass",
+   "detail": []
+  },
+  {
+   "id": "G2",
+   "name": "parse training files",
+   "status": "fail",
+   "detail": [
+    "rlq_001.rlq: EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field3)",
+    "rlq_002.rlq: EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field7)",
+    "rlq_003.rlq: EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field4)",
+    "rlq_004.rlq: EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field7)",
+    "rlq_005.rlq: EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field4)",
+    "rlq_006.rlq: EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field4)",
+    "rlq_007.rlq: EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field3)",
+    "rlq_008.rlq: EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field7)",
+    "rlq_009.rlq: EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field7)",
+    "rlq_010.rlq: EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field4)",
+    "rlq_011.rlq: EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field7)",
+    "rlq_012.rlq: EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field3)",
+    "rlq_013.rlq: EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field7)",
+    "rlq_014.rlq: EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field4)"
+   ]
+  },
+  {
+   "id": "G3",
+   "name": "byte-exact round trip",
+   "status": "not_run",
+   "detail": [
+    "no training file parsed"
+   ]
+  },
+  {
+   "id": "G4",
+   "name": "byte accounting",
+   "status": "not_run",
+   "detail": [
+    "no training file parsed"
+   ]
+  },
+  {
+   "id": "G5",
+   "name": "held-out files",
+   "status": "not_run",
+   "detail": [
+    "held-out files are not opened until all training stages pass"
+   ]
+  },
+  {
+   "id": "G6",
+   "name": "layout perturbation",
+   "status": "not_run",
+   "detail": [
+    "not attempted until all training stages pass"
+   ]
+  }
+ ],
+ "files": {
+  "train": [
+   {
+    "name": "rlq_001.rlq",
+    "sha256": "e898e0e9dacacc13c7749c2ded998bef9e75ba4a4192a345fc74c287762bd2e2",
+    "engine_error": null,
+    "parse": {
+     "ok": false,
+     "error": "EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field3)"
+    },
+    "roundtrip": {
+     "ok": false,
+     "error": "not attempted: parse failed"
+    }
+   },
+   {
+    "name": "rlq_002.rlq",
+    "sha256": "a5a9eab1e8405f19fb052b257054377ac97b8e255b66fa8f418530f8c630f0d7",
+    "engine_error": null,
+    "parse": {
+     "ok": false,
+     "error": "EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field7)"
+    },
+    "roundtrip": {
+     "ok": false,
+     "error": "not attempted: parse failed"
+    }
+   },
+   {
+    "name": "rlq_003.rlq",
+    "sha256": "4d9d6db45d3ae240b593cbf5461a7b7dc17fad64909981a028054d0cc087b06d",
+    "engine_error": null,
+    "parse": {
+     "ok": false,
+     "error": "EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field4)"
+    },
+    "roundtrip": {
+     "ok": false,
+     "error": "not attempted: parse failed"
+    }
+   },
+   {
+    "name": "rlq_004.rlq",
+    "sha256": "277b0e970887589b26603ceda61923f4d477aa5f41b6d2ff295351545e3e5afd",
+    "engine_error": null,
+    "parse": {
+     "ok": false,
+     "error": "EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field7)"
+    },
+    "roundtrip": {
+     "ok": false,
+     "error": "not attempted: parse failed"
+    }
+   },
+   {
+    "name": "rlq_005.rlq",
+    "sha256": "475111b27bb21efac56bf42e32486e8ee46495c6c960c925afcd618dbc0aebe2",
+    "engine_error": null,
+    "parse": {
+     "ok": false,
+     "error": "EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field4)"
+    },
+    "roundtrip": {
+     "ok": false,
+     "error": "not attempted: parse failed"
+    }
+   },
+   {
+    "name": "rlq_006.rlq",
+    "sha256": "789dc33038e2c9f9626d6f7c202aa7b920dd03294f8bd12695166f25b7d3b2fc",
+    "engine_error": null,
+    "parse": {
+     "ok": false,
+     "error": "EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field4)"
+    },
+    "roundtrip": {
+     "ok": false,
+     "error": "not attempted: parse failed"
+    }
+   },
+   {
+    "name": "rlq_007.rlq",
+    "sha256": "fc0c1178a66c6bfd400cd4f3e7ca763118fbf8dbe6e989dd441c4c829f1587a2",
+    "engine_error": null,
+    "parse": {
+     "ok": false,
+     "error": "EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field3)"
+    },
+    "roundtrip": {
+     "ok": false,
+     "error": "not attempted: parse failed"
+    }
+   },
+   {
+    "name": "rlq_008.rlq",
+    "sha256": "ccdc03b84edfd4d4c3ea1d59974f5946454171ee80f671e72b8de6fad4bedfc4",
+    "engine_error": null,
+    "parse": {
+     "ok": false,
+     "error": "EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field7)"
+    },
+    "roundtrip": {
+     "ok": false,
+     "error": "not attempted: parse failed"
+    }
+   },
+   {
+    "name": "rlq_009.rlq",
+    "sha256": "d613c9f49a8b3a9d11f193e71768957bfc56a5752b5f66c114f7febcd953ea19",
+    "engine_error": null,
+    "parse": {
+     "ok": false,
+     "error": "EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field7)"
+    },
+    "roundtrip": {
+     "ok": false,
+     "error": "not attempted: parse failed"
+    }
+   },
+   {
+    "name": "rlq_010.rlq",
+    "sha256": "a1d7d41426383dfda76fd93603d41303601ca38d7c4c7eacf50ed5c191665d78",
+    "engine_error": null,
+    "parse": {
+     "ok": false,
+     "error": "EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field4)"
+    },
+    "roundtrip": {
+     "ok": false,
+     "error": "not attempted: parse failed"
+    }
+   },
+   {
+    "name": "rlq_011.rlq",
+    "sha256": "fe4fec8774e568fa9b959a30f93cbad91969e1e0060ecf6b595fdca826de6230",
+    "engine_error": null,
+    "parse": {
+     "ok": false,
+     "error": "EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field7)"
+    },
+    "roundtrip": {
+     "ok": false,
+     "error": "not attempted: parse failed"
+    }
+   },
+   {
+    "name": "rlq_012.rlq",
+    "sha256": "9b1997287d8dfd3d1fa226957c79911a349c0756de73ac21ef77e9fe7894d21a",
+    "engine_error": null,
+    "parse": {
+     "ok": false,
+     "error": "EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field3)"
+    },
+    "roundtrip": {
+     "ok": false,
+     "error": "not attempted: parse failed"
+    }
+   },
+   {
+    "name": "rlq_013.rlq",
+    "sha256": "bb2acea74341f1131af0a67e2110a2a802564d0f0cddd8cbb201d05ea6596c4e",
+    "engine_error": null,
+    "parse": {
+     "ok": false,
+     "error": "EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field7)"
+    },
+    "roundtrip": {
+     "ok": false,
+     "error": "not attempted: parse failed"
+    }
+   },
+   {
+    "name": "rlq_014.rlq",
+    "sha256": "de5edb1deff14884f7086bd4451f2a88dcc944d4a80485483357a6116a80adc2",
+    "engine_error": null,
+    "parse": {
+     "ok": false,
+     "error": "EndOfStreamError: requested 4 bytes, but only 0 bytes available (while reading Entry.field4)"
+    },
+    "roundtrip": {
+     "ok": false,
+     "error": "not attempted: parse failed"
+    }
+   }
+  ],
+  "heldout": []
+ },
+ "limitations": [
+  "A schema that passes has passed these checks; that does not make it correct.",
+  "Fields whose values never vary across the samples cannot be told apart from their neighbours.",
+  "A schema that locates every region but leaves their contents as sized raw bytes can pass.",
+  "Perturbation assumes offsets counted from the start of the file and regions that may be padded and reordered; a format that forbids this will be rejected wrongly.",
+  "Perturbed files keep their old checksums.",
+  "Checksums are read as plain numbers and are not verified.",
+  "Time and memory limits are not a security sandbox; only verify schemas you are willing to execute."
+ ],
+ "train_totals": {
+  "bytes": 0,
+  "counts": {}
+ },
+ "fields": {
+  "count": 0,
+  "rows": []
+ },
+ "verdict": "REJECT"
+}

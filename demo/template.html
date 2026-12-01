@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Format Necromancer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #e8ece7;
+  --sheet: #f3f5f1;
+  --ink: #16211f;
+  --faded: #53625d;
+  --rule: #a9b4ae;
+  --reject: #9c2f1f;
+  --accept: #1d5b43;
+  --unsure: #7c5c0a;
+  --wrong: #d22a14;
+  --cell: 19px;
+  --display: "Old Standard TT", "Century Schoolbook", Georgia, serif;
+  --text: "Source Serif 4", Georgia, serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.55 var(--text); }
+main { max-width: 1080px; margin: 0 auto; padding: 0 24px 96px; }
+h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(2.6rem, 7vw, 4.9rem); letter-spacing: -0.01em; }
+h2 { font-size: 1.85rem; margin-bottom: 12px; }
+p { margin: 0 0 14px; max-width: 64ch; }
+code { font: 0.86em var(--mono); }
+header { padding: 56px 0 34px; border-bottom: 3px double var(--ink); }
+header p { font-size: 1.28rem; max-width: 40ch; margin-top: 18px; }
+header .aside { font-size: 1rem; font-style: italic; color: var(--faded); max-width: 62ch; }
+section { padding-top: 54px; }
+
+.plate { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--cell) * 16 + 44px); gap: 40px; align-items: start; }
+fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+legend { font-style: italic; color: var(--faded); padding: 0 0 6px; }
+.choices label { display: block; padding: 7px 0 7px 2px; border-top: 1px solid var(--rule); cursor: pointer; }
+.choices label:last-child { border-bottom: 1px solid var(--rule); }
+.choices input { accent-color: var(--ink); margin-right: 10px; }
+.choices input:checked + span { font-weight: 600; }
+input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.finding { min-height: 12.5em; }
+.stamp { display: inline-block; font: 700 1.5rem var(--display); letter-spacing: 0.14em; padding: 3px 14px; border: 3px double currentColor; transform: rotate(-1.2deg); }
+.REJECT { color: var(--reject); }
+.ACCEPT { color: var(--accept); }
+.UNTESTABLE { color: var(--unsure); }
+.finding .reason { margin-top: 14px; }
+.error { font: 0.78rem/1.5 var(--mono); color: var(--reject); overflow-wrap: anywhere; }
+
+figure { margin: 0; }
+.grid { position: relative; width: calc(var(--cell) * 16 + 44px); }
+.offset { position: absolute; left: 0; width: 36px; text-align: right; font: 10px/var(--cell) var(--mono); color: var(--faded); }
+.byte { position: absolute; left: 0; top: 0; width: calc(var(--cell) - 2px); height: calc(var(--cell) - 2px); margin: 1px; transition: transform 0.9s cubic-bezier(.65, 0, .25, 1); }
+.gap { position: absolute; left: 0; top: 0; width: calc(var(--cell) - 2px); height: calc(var(--cell) - 2px); margin: 1px; border: 1px dashed var(--faded); opacity: 0; animation: appear 0.4s 0.75s forwards; }
+@keyframes appear { to { opacity: 0.75; } }
+.byte.header { background: #16211f; }
+.byte.strings { background: #2f5f8a; }
+.byte.records { background: #4f8466; }
+.byte.links { background: #b5821b; }
+.byte.blobs { background: #76507a; }
+.byte.directory { background: #5f737c; }
+.byte.checksum { background: #9aa6a0; }
+.byte.none { background: var(--sheet); border: 1px solid var(--rule); }
+.byte.unbounded { background-image: repeating-linear-gradient(45deg, transparent 0 3px, rgba(243, 245, 241, 0.85) 3px 5px); }
+.byte.unread { opacity: 0.28; }
+.wrong { position: absolute; left: 0; top: 0; width: var(--cell); height: var(--cell); box-shadow: inset 0 0 0 2.5px var(--wrong); pointer-events: none; opacity: 0; animation: arrive 0.3s 0.85s forwards; z-index: 1; }
+@keyframes arrive { to { opacity: 1; } }
+.tag { position: absolute; font: 600 0.8rem/1 var(--text); background: var(--paper); padding: 2px 5px; border: 1px solid var(--ink); white-space: nowrap; transform: translate(-3px, -7px); transition: top 0.9s cubic-bezier(.65, 0, .25, 1), left 0.9s cubic-bezier(.65, 0, .25, 1); z-index: 2; }
+figcaption { max-width: calc(var(--cell) * 16 + 44px); font-size: 0.93rem; color: var(--faded); margin-top: 16px; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; padding: 0; margin: 10px 0 0; font-size: 0.86rem; }
+.key li { display: flex; align-items: center; gap: 6px; }
+.key .byte, .key .gap, .key .wrong { position: relative; transition: none; display: inline-block; }
+.key .gap { opacity: 0.75; animation: none; }
+.key .wrong { opacity: 1; animation: none; }
+
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 11px 12px 11px 0; border-top: 1px solid var(--rule); }
+thead th { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); font-weight: 600; }
+tbody tr:last-child > * { border-bottom: 2px solid var(--ink); }
+th small, td small { display: block; font-weight: 400; color: var(--faded); }
+.ledger { font: 0.8rem var(--mono); white-space: nowrap; }
+.ledger span { display: inline-block; width: 1.7em; text-align: center; border: 1px solid var(--rule); margin-right: 2px; padding: 1px 0; }
+.ledger .pass { background: var(--accept); border-color: var(--accept); color: #fff; }
+.ledger .fail { background: var(--reject); border-color: var(--reject); color: #fff; }
+.ledger .not_run { color: var(--faded); border-style: dashed; }
+.verdict { font: 700 0.84rem var(--display); letter-spacing: 0.1em; }
+td.why { overflow-wrap: anywhere; min-width: 17em; }
+ol.stages { columns: 2; column-gap: 40px; padding-left: 1.3em; }
+ol.stages li { break-inside: avoid; margin-bottom: 8px; }
+pre { background: var(--ink); color: var(--sheet); padding: 16px 18px; overflow-x: auto; font: 0.85rem/1.6 var(--mono); }
+footer { margin-top: 60px; border-top: 3px double var(--ink); padding-top: 16px; font-size: 0.9rem; color: var(--faded); }
+
+@media (max-width: 860px) {
+  .plate { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  ol.stages { columns: 1; }
+  .finding { min-height: 0; }
+}
+@media (max-width: 420px) { :root { --cell: 17px; } main { padding: 0 16px 64px; } }
+@media (prefers-reduced-motion: reduce) { .byte, .tag { transition: none; } .gap { animation: none; opacity: 0.75; } .wrong { animation: none; opacity: 1; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Format Necromancer</h1>
+  <p>A schema can parse your files, write them back byte for byte, and still understand nothing. This gate looks for the proof.</p>
+  <p class="aside">Everything below comes from real runs on RLQ, a file format invented to test the gate. It is not evidence that anything can decode unfamiliar real-world formats.</p>
+</header>
+
+<section aria-labelledby="plate-title">
+  <h2 id="plate-title">Move the file, and watch who follows</h2>
+  <p>One sample file, drawn byte by byte. Move its sections and update the offsets that point to them. A schema that follows those offsets reads the new places. One that merely remembered the layout does not.</p>
+  <div class="plate">
+    <div>
+      <fieldset class="choices" id="schema-choice"><legend>Schema under examination</legend></fieldset>
+      <fieldset class="choices" id="layout-choice"><legend>Layout of the same file</legend></fieldset>
+      <div class="finding" aria-live="polite">
+        <span class="stamp" id="stamp"></span>
+        <p class="reason" id="reason"></p>
+        <p class="error" id="error"></p>
+      </div>
+    </div>
+    <figure>
+      <div class="grid" id="grid" role="img"></div>
+      <ul class="key">
+        <li><span class="byte header"></span>header</li>
+        <li><span class="byte strings"></span>strings</li>
+        <li><span class="byte records"></span>records</li>
+        <li><span class="byte links"></span>links</li>
+        <li><span class="byte blobs"></span>blobs</li>
+        <li><span class="byte directory"></span>directory</li>
+        <li><span class="byte checksum"></span>checksum</li>
+        <li><span class="byte strings unbounded"></span>no boundary of its own</li>
+        <li><span class="byte strings unread"></span>not read</li>
+        <li><span class="gap"></span>inserted padding</li>
+        <li><span class="wrong"></span>read from the wrong place</li>
+      </ul>
+      <figcaption id="caption"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section aria-labelledby="table-title">
+  <h2 id="table-title">Nine schemas, one gate</h2>
+  <p>Each ran against 14 training files and 10 held-out files. Proposals A to C were written without sight of the held-out files; the rest were written on purpose to test the gate. The six squares are the six checks, in order.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Schema</th><th>Checks 1–6</th><th>Verdict</th><th>First reason given</th></tr></thead>
+    <tbody id="specimens"></tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="checks-title">
+  <h2 id="checks-title">The six checks</h2>
+  <ol class="stages">
+    <li><strong>Compile.</strong> The schema builds a parser that can also write.</li>
+    <li><strong>Parse.</strong> Every training file, within time and memory limits.</li>
+    <li><strong>Round trip.</strong> Writing the parsed data back gives identical bytes.</li>
+    <li><strong>Byte accounting.</strong> Nothing is swallowed to the end of the file, and no data is left undescribed.</li>
+    <li><strong>Held-out files.</strong> The same holds on files the author never saw. They stay closed until the earlier checks pass.</li>
+    <li><strong>Perturbation.</strong> Offsets are found in the data, regions are moved, and every parsed value must stay the same. If nothing can be moved, the schema is not accepted.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="limits-title">
+  <h2 id="limits-title">What “accept” does not mean</h2>
+  <p>It means a schema is consistent with the samples and with the layout changes that were tried. It does not mean the schema is correct.</p>
+  <ul>
+    <li>A value read the wrong way, such as a signed number read as unsigned, can pass.</li>
+    <li>Behaviour that no sample shows cannot be tested.</li>
+    <li>A schema that finds every region and leaves the contents raw can pass.</li>
+    <li>A format that forbids padding its regions is still wrongly rejected, unless the schema states the rule or sizes each region by where the next begins.</li>
+  </ul>
+  <div class="scroll"><table>
+    <thead><tr><th>Invented format</th><th>Did the gate accept the correct schema?</th></tr></thead>
+    <tbody>
+      <tr><th>First, shown on this page<small>The gate was designed around it</small></th><td>Yes</td></tr>
+      <tr><th>Second, offsets counted in blocks<small>Gate frozen beforehand</small></th><td>No. Accepted only after the gate was changed for it</td></tr>
+      <tr><th>Third, a game save file<small>Gate frozen beforehand</small></th><td>No. The gate crashed; with the crash fixed it still cannot test the file’s directory</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="run-title">
+  <h2 id="run-title">Run it on your own samples</h2>
+  <pre>python -m necro verify SCHEMA.ksy --train samples/train --heldout samples/heldout</pre>
+  <p>Verification runs on your machine. This page only shows recorded results; it accepts no uploads. Generated parser code runs with your permissions, so verify only schemas you are willing to execute.</p>
+</section>
+
+<footer>Format Necromancer. Built on Kaitai Struct.</footer>
+</main>
+
+<script>
+const DATA = /*DATA*/null;
+const COLUMNS = 16;
+const LAYOUTS = [["original", "As written"], ["gaps", "Padding inserted before each section"], ["reversed", "Sections reordered"]];
+const TITLES = {truth: "The true format", rep2: "Proposal B: assumes back-to-back sections", soup_u1: "Every byte a number"};
+const state = {schema: "rep2", layout: "original"};
+const byId = id => document.getElementById(id);
+const make = (tag, className, text) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const cell = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--cell"));
+const place = index => `translate(${44 + (index % COLUMNS) * cell()}px, ${Math.floor(index / COLUMNS) * cell()}px)`;
+
+function choices(container, name, options) {
+  for (const [value, label] of options) {
+    const row = make("label");
+    const input = make("input");
+    input.type = "radio";
+    input.name = name;
+    input.value = value;
+    input.checked = state[name] === value;
+    input.addEventListener("change", () => { state[name] = value; draw(); });
+    row.append(input, make("span", "", label));
+    container.append(row);
+  }
+}
+
+const bytes = [];
+const tags = [];
+function build() {
+  const grid = byId("grid");
+  for (let i = 0; i < DATA.plate.layouts.original.size; i++) {
+    const node = make("span", "byte");
+    bytes.push(node);
+    grid.append(node);
+  }
+  for (const region of DATA.plate.regions) {
+    const node = make("span", "tag", region.name);
+    tags.push([region, node]);
+    grid.append(node);
+  }
+}
+
+function draw() {
+  const grid = byId("grid");
+  const layout = DATA.plate.layouts[state.layout];
+  const schema = DATA.plate.schemas[state.schema];
+  const view = schema.views[state.layout];
+  grid.querySelectorAll(".gap, .wrong, .offset").forEach(node => node.remove());
+  const rows = Math.ceil(layout.size / COLUMNS);
+  grid.style.height = `${rows * cell()}px`;
+  for (let row = 0; row < rows; row++) {
+    const label = make("span", "offset", (row * COLUMNS).toString(16).padStart(3, "0"));
+    label.style.top = `${row * cell()}px`;
+    grid.append(label);
+  }
+  const occupied = new Set(layout.at);
+  const read = new Set(view.reads);
+  layout.at.forEach((position, original) => {
+    const region = DATA.plate.regions.find(item => original >= item.start && original < item.end);
+    const flags = [region ? region.name : "none"];
+    if (schema.classes[original] === "unbounded") flags.push("unbounded");
+    if (!read.has(position)) flags.push("unread");
+    bytes[original].className = `byte ${flags.join(" ")}`;
+    bytes[original].style.transform = place(position);
+  });
+  for (let position = 0; position < layout.size; position++) {
+    if (!occupied.has(position)) {
+      const gap = make("span", "gap");
+      gap.style.transform = place(position);
+      grid.append(gap);
+    }
+  }
+  for (const position of view.wrong) {
+    const mark = make("span", "wrong");
+    mark.style.transform = place(position);
+    grid.append(mark);
+  }
+  for (const [region, node] of tags) {
+    const position = layout.at[region.start];
+    node.style.left = `${44 + (position % COLUMNS) * cell()}px`;
+    node.style.top = `${Math.floor(position / COLUMNS) * cell()}px`;
+  }
+  const found = DATA.specimens.find(item => item.id === state.schema);
+  const stamp = byId("stamp");
+  stamp.textContent = found.verdict;
+  stamp.className = `stamp ${found.verdict}`;
+  const count = view.wrong.length;
+  byId("reason").textContent = explain(state.schema, state.layout, view)
+    + (state.layout === "original" ? "" : ` Bytes read from the wrong place: ${count}.`);
+  byId("error").textContent = view.failure ? `On this layout: ${view.failure}` : "";
+  grid.setAttribute("aria-label", `${DATA.plate.file}, ${layout.size} bytes. ${byId("reason").textContent}`);
+  byId("caption").textContent = `${DATA.plate.file}, ${layout.size} bytes, 16 to a row. Offsets in hexadecimal. Section labels mark where each section now begins.`;
+}
+
+function explain(schema, layout, view) {
+  if (schema === "soup_u1") return layout === "original"
+    ? "It reads everything, and no byte has a boundary of its own. Rejected at check 4."
+    : "The gate rejects it at check 4 and never gets this far. Moved anyway for comparison, it goes on reading by position.";
+  if (schema === "truth") return layout === "original" ? "It reads each section where the directory says it is." : "The sections moved, the offsets were updated, and its reads moved with them.";
+  if (layout === "original") return "On the file as written it reads the right places. Ordinary samples all look like this.";
+  return view.failure ? "It still reads straight on from the header, into padding or the wrong section, and fails." : "Its reads did not follow the sections.";
+}
+
+function table() {
+  const body = byId("specimens");
+  for (const item of DATA.specimens) {
+    const row = make("tr");
+    const name = make("th", "", item.title);
+    name.scope = "row";
+    name.append(make("small", "", item.note));
+    const ledger = make("td", "ledger");
+    for (let number = 1; number <= 6; number++) {
+      const status = item.stages[`G${number}`];
+      const box = make("span", status, String(number));
+      box.title = `Check ${number}: ${status.replace("_", " ")}`;
+      box.setAttribute("aria-label", box.title);
+      ledger.append(box);
+    }
+    const verdict = make("td", `verdict ${item.verdict}`, item.verdict);
+    const reason = (item.reason || "Every check passed.").replace(/\b([0-9a-f]{8})[0-9a-f]{32}\b/g, "$1\u2026");
+    const why = make("td", "why", reason);
+    if (item.problems > 1) why.append(make("small", "", `and ${item.problems - 1} more like it`));
+    if (item.verdict === "ACCEPT" && item.bytes) {
+      const raw = (item.bytes.counts.bounded || 0) + (item.bytes.counts.fixed || 0);
+      why.append(make("small", "", `${(100 * raw / item.bytes.bytes).toFixed(1)}% of held-out bytes left uninterpreted`));
+    }
+    row.append(name, ledger, verdict, why);
+    body.append(row);
+  }
+}
+
+choices(byId("schema-choice"), "schema", Object.keys(DATA.plate.schemas).map(key => [key, TITLES[key]]));
+choices(byId("layout-choice"), "layout", LAYOUTS.filter(([key]) => DATA.plate.layouts[key]));
+build();
+draw();
+table();
+window.addEventListener("resize", draw);
+</script>
+</body>
+</html>

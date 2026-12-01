@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="necro-token" content="{{TOKEN}}">
+<title>Results · Format Necromancer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/nav.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+{{NAV}}
+<main>
+<header class="page-head">
+  <h1>Results</h1>
+  <p>The agent's last schema, judged once on files it never saw.</p>
+</header>
+
+<section aria-labelledby="judge-title">
+  <h2 id="judge-title">The judgement</h2>
+  <p id="summary" class="quiet">Loading…</p>
+  <p id="rehearsal" class="small bad"></p>
+  <div class="row" id="judge-row" hidden data-full-only>
+    <button id="judge">Judge it on the held-out files</button>
+    <span class="small quiet">This opens the held-out files once. Afterwards the session is closed to further attempts.</span>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div id="checks" hidden>
+    <ol class="ledger" id="ledger"></ol>
+    <div class="verdict" aria-live="polite">
+      <span class="stamp" id="stamp" hidden></span>
+      <p id="meaning"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="fields-title" id="fields-section" hidden>
+  <h2 id="fields-title">What the schema reads</h2>
+  <p id="fields-note">Every field the parser read in the training files, largest first. Names come from the schema; the checks do not confirm what they mean.</p>
+  <div class="scroll"><table class="fields">
+    <thead><tr><th>Field</th><th>Read as</th><th>Counted as</th><th class="num">Share of bytes</th><th class="num">Times read</th></tr></thead>
+    <tbody id="fields"></tbody>
+  </table></div>
+  <p class="small quiet" id="fields-more"></p>
+</section>
+
+<section aria-labelledby="bytes-title" id="bytes-section" hidden>
+  <h2 id="bytes-title">How the bytes were read</h2>
+  <div class="bars" id="bars"></div>
+  <ul class="key" id="key"></ul>
+  <details>
+    <summary>Each file</summary>
+    <div class="scroll" id="files"></div>
+  </details>
+</section>
+
+<section aria-labelledby="raw-title" id="raw-section" hidden>
+  <h2 id="raw-title">What the raw data is</h2>
+  <p>Raw reads have a known length but no described content. All-zero runs are padding; anything else is data the schema leaves unexplained. Entropy is a rough hint only: low-entropy data can still be values.</p>
+  <div class="scroll"><table class="fields">
+    <thead><tr><th>Field</th><th class="num">Bytes</th><th class="num">Share of bytes</th><th class="num">Zero bytes</th><th class="num">Entropy, bits per byte</th><th>Reading</th></tr></thead>
+    <tbody id="raw"></tbody>
+  </table></div>
+  <p class="small quiet" id="raw-note"></p>
+</section>
+
+<section aria-labelledby="limits-title" id="limits-section" hidden>
+  <h2 id="limits-title">What this verdict does not tell you</h2>
+  <ul class="limits" id="limits"></ul>
+</section>
+
+<section aria-labelledby="schema-title" id="schema-section" hidden>
+  <h2 id="schema-title">The schema</h2>
+  <div class="row">
+    <button id="download-schema" type="button">Download the schema</button>
+    <button id="download-report" type="button">Download the report</button>
+  </div>
+  <pre class="schema" id="schema"></pre>
+</section>
+</main>
+<script src="/static/app.js"></script>
+<script src="/static/checks.js"></script>
+<script src="/static/results.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.rlq binary
+*.pfn binary
+*.gsv binary

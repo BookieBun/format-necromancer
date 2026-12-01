@@ -1,0 +1,26 @@
+Try 1 of 40 (not an attempt; nothing is judged)
+parses 14 of 14 training files; writes back exactly: 0
+  rlq_001.rlq: write-back differs: 84 bytes differ, first at offset 32
+  rlq_002.rlq: write-back differs: 383 bytes differ, first at offset 36
+  rlq_003.rlq: write-back differs: 734 bytes differ, first at offset 32
+  rlq_004.rlq: write-back differs: 903 bytes differ, first at offset 32
+  rlq_005.rlq: write-back differs: 198 bytes differ, first at offset 32
+  rlq_006.rlq: write-back differs: 1176 bytes differ, first at offset 32
+  rlq_007.rlq: write-back differs: 60 bytes differ, first at offset 32
+  rlq_008.rlq: write-back differs: 3267 bytes differ, first at offset 32
+  rlq_009.rlq: write-back differs: 861 bytes differ, first at offset 32
+  rlq_010.rlq: write-back differs: 1427 bytes differ, first at offset 32
+  rlq_011.rlq: write-back differs: 627 bytes differ, first at offset 32
+  rlq_012.rlq: write-back differs: 997 bytes differ, first at offset 32
+  rlq_013.rlq: write-back differs: 692 bytes differ, first at offset 32
+  rlq_014.rlq: write-back differs: 1166 bytes differ, first at offset 32
+rlq_007.rlq, 120 bytes: undeclared 73%, typed 23%, magic 3%
+Every read, by position (raw values show their first 16 bytes):
+  0x00000-0x00004  Rlq.magic = 52 4c 51 07  (magic)
+  0x00004-0x00006  Rlq.version = 2  (typed)
+  0x00006-0x00008  Rlq.format_type = 0  (typed)
+  0x00008-0x0000c  Rlq.entry_count = 2  (typed)
+  0x0000c-0x00010  Rlq.table_offset = 84  (typed)
+  0x00010-0x00018  Rlq.timestamp = 1700000007000  (typed)
+  0x00018-0x0001c  Rlq.data_count = 0  (typed)
+  0x0001c-0x00020  Rlq.checksum1 = 1994699365  (typed)

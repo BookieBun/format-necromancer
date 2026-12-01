@@ -1,0 +1,68 @@
+{
+ "schema": "<repo>\\sessions\\kiro-rlq-1\\attempts\\04\\schema.ksy",
+ "schema_sha256": "2fe211336fb6031e889fa4aab7bb0e45c147cccaaafd53b7a5a6283e6d048603",
+ "stages": [
+  {
+   "id": "G1",
+   "name": "compile",
+   "status": "fail",
+   "detail": [
+    "error: duplicate attribute ID 'metadata_offset', previously defined at /seq/3"
+   ]
+  },
+  {
+   "id": "G2",
+   "name": "parse training files",
+   "status": "not_run",
+   "detail": [
+    "the schema did not compile"
+   ]
+  },
+  {
+   "id": "G3",
+   "name": "byte-exact round trip",
+   "status": "not_run",
+   "detail": [
+    "the schema did not compile"
+   ]
+  },
+  {
+   "id": "G4",
+   "name": "byte accounting",
+   "status": "not_run",
+   "detail": [
+    "the schema did not compile"
+   ]
+  },
+  {
+   "id": "G5",
+   "name": "held-out files",
+   "status": "not_run",
+   "detail": [
+    "the schema did not compile"
+   ]
+  },
+  {
+   "id": "G6",
+   "name": "layout perturbation",
+   "status": "not_run",
+   "detail": [
+    "the schema did not compile"
+   ]
+  }
+ ],
+ "files": {
+  "train": [],
+  "heldout": []
+ },
+ "limitations": [
+  "A schema that passes has passed these checks; that does not make it correct.",
+  "Fields whose values never vary across the samples cannot be told apart from their neighbours.",
+  "A schema that locates every region but leaves their contents as sized raw bytes can pass.",
+  "Perturbation assumes offsets counted from the start of the file and regions that may be padded and reordered; a format that forbids this will be rejected wrongly.",
+  "Perturbed files keep their old checksums.",
+  "Checksums are read as plain numbers and are not verified.",
+  "Time and memory limits are not a security sandbox; only verify schemas you are willing to execute."
+ ],
+ "verdict": "REJECT"
+}

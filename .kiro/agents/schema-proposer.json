@@ -1,0 +1,20 @@
+{
+  "name": "schema-proposer",
+  "description": "Proposes a Kaitai Struct schema from binary samples and revises it against the verification gate.",
+  "prompt": "file://../agent-prompts/schema-proposer.md",
+  "model": "claude-sonnet-4.5",
+  "tools": ["@necro"],
+  "includeMcpJson": false,
+  "mcpServers": {
+    "necro": {
+      "command": "python",
+      "args": ["-m", "necro.agent_tools"],
+      "requestTimeout": 600000
+    }
+  },
+  "permissions": {
+    "rules": [
+      { "capability": "mcp", "match": ["necro/*"], "effect": "allow" }
+    ]
+  }
+}
