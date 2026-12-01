@@ -27,7 +27,7 @@ sdk: docker
 app_port: 8080
 pinned: false
 license: mit
-short_description: Judges' version of a verification gate for binary file schemas
+short_description: Verification gate for binary file format schemas
 ---
 
 """
