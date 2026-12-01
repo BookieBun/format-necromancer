@@ -83,6 +83,10 @@ def run_worker(script: str, job: dict, time_limit: float, memory_limit: int):
     finally:
         release()
     if process.returncode != 0 or not out:
-        tail = err.decode("utf-8", "replace")[-300:]
+        text = err.decode("utf-8", "replace")
+        if "MemoryError" in text:
+            return None, f"ran out of memory: exceeded the limit of {memory_limit // (1024 * 1024)} MB"
+        lines = [line for line in text.strip().splitlines() if line.strip()]
+        tail = lines[-1][:300] if lines else ""
         return None, f"worker died (exit {process.returncode}), possibly the memory limit. {tail}".strip()
     return json.loads(out.decode("utf-8")), None

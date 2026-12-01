@@ -7,6 +7,7 @@ requests addressed to any other host name are refused.
 """
 
 import base64
+import os
 import difflib
 import hashlib
 import json
@@ -45,6 +46,11 @@ MAX_LOG = 500
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; "
        "font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; "
        "frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+# A host that shows the judges' version inside its own page (Hugging Face Spaces does)
+# names that one origin here. Only an https origin is accepted.
+EMBED_ORIGIN = os.environ.get("NECRO_EMBED_ORIGIN", "")
+if not re.fullmatch(r"https://[a-z0-9.-]+", EMBED_ORIGIN):
+    EMBED_ORIGIN = ""
 
 EXAMPLES = {
     "rlq": {
@@ -490,14 +496,21 @@ def _handler(app: App):
         def _send(self, status, body: bytes, kind, csp=True, cookie=None):
             self.send_response(status)
             if cookie is not None:
-                self.send_header("Set-Cookie", f"{COOKIE}={cookie}; Path=/; HttpOnly; SameSite=Strict")
+                # Inside another site's frame a strict cookie is never sent back; requests that
+                # change anything still need the page token, so a cross-site cookie is safe here.
+                attributes = ("SameSite=None; Secure; Partitioned" if app.judge and EMBED_ORIGIN
+                              else "SameSite=Strict")
+                self.send_header("Set-Cookie", f"{COOKIE}={cookie}; Path=/; HttpOnly; {attributes}")
             self.send_header("Content-Type", kind)
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Referrer-Policy", "no-referrer")
             if csp:
-                self.send_header("Content-Security-Policy", CSP)
+                policy = CSP
+                if app.judge and EMBED_ORIGIN:
+                    policy = CSP.replace("frame-ancestors 'none'", f"frame-ancestors {EMBED_ORIGIN}")
+                self.send_header("Content-Security-Policy", policy)
             self.end_headers()
             self.wfile.write(body)
 

@@ -73,7 +73,7 @@ It assumes offsets counted from the start of the file. **A correct schema for a 
 - Checksums are read as numbers and not verified, and moved files keep the old ones.
 - Schemas with imports are not supported.
 - Time and memory limits are **not a security sandbox**. Generated code runs with your permissions.
-- Tested on Windows only.
+- Tested on Windows and, through GitHub Actions, on Ubuntu 24.04 (the test suite and the judges' container).
 - Inference on unfamiliar real-world formats has **not** been demonstrated. The test fixtures use RLQ, a format invented for testing.
 
 ## Setup

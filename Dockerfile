@@ -4,8 +4,9 @@
 #   docker run --rm -p 8080:8080 --read-only --tmpfs /tmp \
 #       -e NECRO_ALLOWED_HOSTS=judges.example.org format-necromancer
 #
-# Not yet built or run: Docker was not available on the machine this was written on.
-# Uploads, pasted schemas and new judgements are refused by the server in this mode.
+# .github/workflows/checks.yml builds this image, runs it as above and probes it with
+# tools/smoke_judge.py. Uploads, pasted schemas and new judgements are refused by the
+# server in this mode. NECRO_EMBED_ORIGIN names one https origin allowed to frame it.
 # Schemas that ship with the project still run as generated code, under the time and
 # memory limits, which are not a security sandbox: keep the container unprivileged.
 

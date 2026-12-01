@@ -120,7 +120,10 @@ class Rejections(GoldenCase):
     def test_runaway_schema_is_stopped(self):
         limits = Limits(seconds_per_file=5, memory_bytes=200 * 1024 * 1024)
         report = self.check("endless", {"G1": "pass", "G2": "fail"}, limits=limits)
-        self.assertIn("did not finish", detail(report, "G2"))
+        # Which limit stops it first depends on the machine: on Windows the 5 s limit, on Linux
+        # (first run in CI, 2026-12-01) the 200 MB limit. Either way the reason names the limit.
+        reason = detail(report, "G2")
+        self.assertTrue("did not finish within 5s" in reason or "exceeded the limit of 200 MB" in reason, reason)
         # One runaway file settles it; the rest are not run.
         self.assertEqual(len(report["files"]["train"]), 1)
         self.assertEqual(report["verdict"], "REJECT")

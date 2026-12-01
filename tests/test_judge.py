@@ -6,6 +6,7 @@ import shutil
 import tempfile
 import threading
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from necro.app import AppError, build_judge_root, make_server
@@ -109,6 +110,33 @@ class JudgeMode(JudgeCase):
         connection.request("GET", "/api/state", headers={"Host": "elsewhere.example"})
         self.assertEqual(connection.getresponse().status, 403)
         connection.close()
+
+
+class Embedding(JudgeCase):
+    def headers(self, method, path, body=None):
+        connection = http.client.HTTPConnection("127.0.0.1", self.app.port, timeout=60)
+        headers = {"Host": f"127.0.0.1:{self.app.port}", "X-Necro-Token": self.app.token}
+        data = None
+        if body is not None:
+            data = json.dumps(body).encode()
+            headers["Content-Type"] = "application/json"
+        connection.request(method, path, data, headers)
+        response = connection.getresponse()
+        response.read()
+        connection.close()
+        return response
+
+    def test_framing_is_refused_unless_one_origin_is_named(self):
+        self.assertIn("frame-ancestors 'none'", self.headers("GET", "/verify").getheader("Content-Security-Policy"))
+        cookie = self.headers("POST", "/api/sessions/current", {"name": "kiro-rlq-x"}).getheader("Set-Cookie")
+        self.assertIn("SameSite=Strict", cookie)
+
+    def test_a_named_origin_may_frame_the_judges_version(self):
+        with mock.patch("necro.app.EMBED_ORIGIN", "https://huggingface.co"):
+            policy = self.headers("GET", "/verify").getheader("Content-Security-Policy")
+            cookie = self.headers("POST", "/api/sessions/current", {"name": "kiro-rlq-x"}).getheader("Set-Cookie")
+        self.assertIn("frame-ancestors https://huggingface.co;", policy)
+        self.assertIn("SameSite=None; Secure; Partitioned", cookie)
 
 
 class FullVersionStaysLocal(unittest.TestCase):
