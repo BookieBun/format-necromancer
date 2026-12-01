@@ -43,7 +43,28 @@ const Necro = (() => {
     node.classList.toggle("error", Boolean(isError));
   }
 
-  return { api, el, size, say };
+  // A button that started work stays disabled and shows a small spinner until it is done.
+  function busy(button, on) {
+    button.disabled = on;
+    button.classList.toggle("busy", on);
+    if (on) button.setAttribute("aria-busy", "true");
+    else button.removeAttribute("aria-busy");
+  }
+
+  // Restart a CSS animation class on an element.
+  function replay(node, name) {
+    node.classList.remove(name);
+    void node.offsetWidth;
+    node.classList.add(name);
+  }
+
+  // Ease a block into view once, when it is first shown with new content.
+  function arrive(node, delay = 0) {
+    node.style.setProperty("--arrive-delay", `${delay}ms`);
+    replay(node, "arrive");
+  }
+
+  return { api, el, size, say, busy, replay, arrive };
 })();
 
 // The judges' version hides everything that brings in new files or schemas.
@@ -52,9 +73,10 @@ const Necro = (() => {
     const state = await Necro.api("/api/state");
     if (!state.judge) return;
     document.body.classList.add("judge-mode");
-    const banner = Necro.el("p", "judge-banner",
-      "Judges' version: you can run the schemas that ship with the project and read the recorded agent runs. " +
-      "Uploading files, pasting schemas and judging new work are switched off here; run the app locally for those.");
+    const banner = Necro.el("p", "judge-banner");
+    banner.append(Necro.el("b", "", "Judges’ version."), document.createTextNode(
+      " You can run the schemas that ship with the project and read the recorded agent runs. " +
+      "Uploading files, pasting schemas and judging new work are switched off here; run the app locally for those."));
     const main = document.querySelector("main");
     if (main) main.prepend(banner);
   } catch { /* the page reports its own errors */ }

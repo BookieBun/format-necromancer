@@ -14,7 +14,7 @@
     if (origin.rehearsal) return `a rehearsal (${origin.rehearsal})`;
     if (origin.example) return `the invented test format ${origin.example}`;
     if (origin.upload) return `${origin.upload} files you chose, split with seed ${session.seed}`;
-    return "files from a folder";
+    return "a folder of sample files";
   }
 
   function table(caption, note, rows, sealed) {
@@ -30,8 +30,9 @@
     const thead = el("thead");
     thead.append(head);
     const body = el("tbody");
-    for (const row of rows) {
+    for (const [index, row] of rows.entries()) {
       const tr = el("tr", sealed ? "sealed" : "");
+      tr.style.setProperty("--r", Math.min(index, 14));
       tr.append(el("td", "mono", row.name), el("td", "num", size(row.size)),
         el("td", "hex", sealed ? "sealed until judging" : row.head));
       body.append(tr);
@@ -42,9 +43,16 @@
     return box;
   }
 
+  let shownSession;
+
   function showCurrent(state) {
     const box = document.getElementById("current");
+    const name = state.session ? state.session.name : null;
+    const changed = shownSession !== undefined && shownSession !== name;
+    const first = shownSession === undefined;
+    shownSession = name;
     box.replaceChildren();
+    if (first || changed) Necro.arrive(box);
     if (!state.session) {
       box.append(el("p", "quiet", "No samples yet. Start from your own files or an invented test format below."));
       return;
@@ -97,6 +105,7 @@
         el("span", "", `${item.name}: ${item.train} training, ${item.heldout} held out, ${state2}`));
       button.addEventListener("click", async () => {
         try {
+          button.classList.add("busy");
           const next = await api("/api/sessions/current", { name: item.name });
           showCurrent(next);
           showSessions(next);
@@ -155,7 +164,7 @@
   }
 
   async function start(body, button) {
-    button.disabled = true;
+    Necro.busy(button, true);
     say(status, "Starting the session…");
     try {
       const state = await api("/api/sessions", body);
@@ -166,6 +175,7 @@
     } catch (error) {
       say(status, error.message, true);
     } finally {
+      Necro.busy(button, false);
       button.disabled = button === upload ? chosen.length < 5 : false;
     }
   }

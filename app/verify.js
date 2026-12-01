@@ -10,21 +10,34 @@
 
   function reset() {
     ledger.reset();
+    shownReport = null;
     document.getElementById("stamp").hidden = true;
     document.getElementById("meaning").textContent = "";
     document.getElementById("bytes-section").hidden = true;
     document.getElementById("raw-section").hidden = true;
   }
 
+  let shownReport = null;
+
   function showReport(report) {
+    const fresh = shownReport !== report.schema_sha256 + report.verdict;
+    shownReport = report.schema_sha256 + report.verdict;
     Necro.stamp(document.getElementById("stamp"), report.verdict);
-    document.getElementById("meaning").textContent = Necro.meaning(report);
+    const meaning = document.getElementById("meaning");
+    meaning.textContent = Necro.meaning(report);
     const shown = Necro.bars(document.getElementById("bars"), report);
     document.getElementById("files").replaceChildren(Necro.fileTable(report));
-    document.getElementById("bytes-section").hidden = !shown;
+    const bytes = document.getElementById("bytes-section");
+    bytes.hidden = !shown;
     const rawNote = Necro.rawFields(document.getElementById("raw"), report);
     document.getElementById("raw-note").textContent = rawNote || "";
-    document.getElementById("raw-section").hidden = !rawNote;
+    const raw = document.getElementById("raw-section");
+    raw.hidden = !rawNote;
+    if (fresh) {
+      Necro.arrive(meaning, 450);
+      if (shown) Necro.arrive(bytes, 600);
+      if (rawNote) Necro.arrive(raw, 750);
+    }
   }
 
   function showJob(job) {
@@ -52,7 +65,7 @@
     const body = picked.value === "own"
       ? { source: "text", schema: text.value, label: text.dataset.label || "Your schema" }
       : { source: "example", id: picked.value };
-    run.disabled = true;
+    Necro.busy(run, true);
     reset();
     say(status, "Running…");
     try {
@@ -63,7 +76,7 @@
     } catch (error) {
       say(status, error.message, true);
     } finally {
-      run.disabled = false;
+      Necro.busy(run, false);
     }
   });
 
@@ -125,6 +138,14 @@
       return;
     }
     line.textContent = `Session ${state.session.name}: ${state.train.length} training files, ${state.heldout.length} held out.`;
+    if (state.judge && !(state.schemas || []).length) {
+      // A recorded agent run brings no schemas to try here; say where the runnable ones are.
+      line.append(document.createTextNode(" This is a recorded agent run, so there is no schema to choose here. "));
+      const link = el("a", "", "Choose an invented format under Samples");
+      link.href = "/samples";
+      line.append(link, document.createTextNode(" to run the checks, or read this run under Results."));
+      run.disabled = true;
+    }
     showHistory();
   }
 

@@ -94,6 +94,7 @@
     }
 
     const list = document.getElementById("timeline");
+    const before = list.querySelectorAll(":scope > li:not(.quiet)").length;
     list.replaceChildren();
     const attempts = data.attempts.slice();
     for (const entry of data.log) {
@@ -107,6 +108,8 @@
       list.append(li);
     }
     for (const attempt of attempts) list.append(attemptCard(attempt, s.max_attempts));
+    // Only what is new eases in; a long record that is already there stays still.
+    [...list.children].slice(before).slice(0, 12).forEach((li, index) => Necro.arrive(li, 40 * index));
     if (!list.childElementCount) list.append(el("li", "quiet", "Nothing yet."));
   }
 

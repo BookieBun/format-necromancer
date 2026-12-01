@@ -16,6 +16,7 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.55 var(--text); }
 main { max-width: 1080px; margin: 0 auto; padding: 0 24px 96px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.15; margin: 0; }
@@ -213,6 +214,62 @@ pre.schema { max-height: 32em; }
 @media (prefers-reduced-motion: reduce) { .check .bar { transition: none; } }
 /* The judges' version: shipped schemas and recorded runs only. */
 .judge-mode [data-full-only] { display: none !important; }
-.judge-banner { margin: 0 0 1.5em; padding: .6em 0; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; font-size: .92em; }
+.judge-banner { max-width: none; margin: 22px 0 0; padding: 10px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); font-size: 0.9rem; color: var(--faded); }
+.judge-banner b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.judge-banner + .page-head { padding-top: 30px; }
 .judge-only { display: none; }
 .judge-mode .judge-only { display: block; }
+.judge-mode span.judge-only { display: inline; }
+
+/* ---------- motion: each movement reports a change in state ---------- */
+.check { overflow-x: clip; }
+.check[data-status="running"] { background: var(--sheet); }
+.check .bar.busy { width: 28%; }
+button { transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease; }
+button:active:not(:disabled) { transform: translateY(1px); }
+.choices label { transition: background-color 0.2s ease; }
+.choices label:hover { background: var(--sheet); }
+.history button { transition: background-color 0.2s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .check { transition: background-color 0.3s ease; }
+  .check .n { transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; }
+  .check .mark { transition: color 0.3s ease; }
+  .check.settled .n { animation: settle 0.5s cubic-bezier(.2, .7, .2, 1) var(--settle-delay, 0s) both; }
+  .check.settled .mark, .check.settled .detail { animation: fade-up 0.45s ease var(--settle-delay, 0s) both; }
+  .check .bar.busy { animation: sweep 1.3s ease-in-out infinite; }
+  .stamp.stamp-in { animation: stamp-in 0.6s cubic-bezier(.2, .8, .2, 1) 0.25s both; }
+  .arrive { animation: fade-up 0.5s ease var(--arrive-delay, 0s) both; }
+  .stack span { transition: width 0.9s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes settle { 0% { transform: scale(0.72); } 60% { transform: scale(1.08); } 100% { transform: none; } }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(5px); } }
+  @keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(360%); } }
+  @keyframes stamp-in {
+    0% { opacity: 0; transform: rotate(-6deg) scale(1.4); }
+    70% { opacity: 1; transform: rotate(-0.6deg) scale(0.97); }
+    100% { opacity: 1; transform: rotate(-1.2deg) scale(1); }
+  }
+}
+
+/* ---------- shared component states ---------- */
+a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; transition: text-decoration-color 0.2s ease; }
+a:hover { text-decoration-thickness: 2px; }
+button.busy { cursor: progress; }
+button.busy::after {
+  content: ""; display: inline-block; width: 0.75em; height: 0.75em; margin-left: 0.6em; vertical-align: -0.08em;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+}
+.choices label:has(input:checked) { background: var(--sheet); }
+.choices label { min-height: 44px; padding-left: 8px; }
+.choices small { margin-left: 32px; }
+.drop { transition: border-color 0.2s ease, background-color 0.2s ease; }
+.drop:hover { border-color: var(--faded); }
+.drop.over { border-color: var(--ink); background: #fbfcfa; }
+.history .v { flex: none; }
+.history button.busy::after { margin-left: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  button.busy::after { animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .arrive tbody tr { animation: fade-up 0.4s ease both; animation-delay: calc(var(--arrive-delay, 0s) + var(--r, 0) * 25ms); }
+  .drop.over strong { transform: translateY(-2px); }
+  .drop strong { transition: transform 0.2s ease; }
+}

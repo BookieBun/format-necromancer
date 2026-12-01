@@ -59,6 +59,15 @@
     show("limits-section", limits(report));
     document.getElementById("schema").textContent = final.schema;
     show("schema-section", Boolean(final.schema));
+    // The first time a judgement is shown, its parts come in in reading order.
+    const key = `${current && current.session.name}:${final.attempt}:${report.verdict}`;
+    if (key !== showFinal.shown) {
+      showFinal.shown = key;
+      Necro.arrive(document.getElementById("meaning"), 450);
+      ["fields-section", "bytes-section", "raw-section", "limits-section", "schema-section"]
+        .map(id => document.getElementById(id)).filter(node => !node.hidden)
+        .forEach((node, index) => Necro.arrive(node, 600 + 120 * index));
+    }
   }
 
   function render(data) {
@@ -115,7 +124,7 @@
   }
 
   judge.addEventListener("click", async () => {
-    judge.disabled = true;
+    Necro.busy(judge, true);
     say(status, "");
     ledger.reset();
     try {
@@ -124,17 +133,32 @@
     } catch (error) {
       say(status, error.message, true);
     } finally {
-      judge.disabled = false;
+      Necro.busy(judge, false);
     }
   });
 
-  document.getElementById("download-schema").addEventListener("click", () => {
-    if (current && current.final) Necro.download(`${current.session.name}-attempt-${current.final.attempt}.ksy`, current.final.schema, "text/plain");
+  // Say what was saved, next to the button, for a moment.
+  function saved(button, name) {
+    const note = document.getElementById("download-note");
+    note.textContent = `Saved ${name}`;
+    Necro.arrive(note);
+    clearTimeout(saved.timer);
+    saved.timer = setTimeout(() => { note.textContent = ""; }, 4000);
+  }
+
+  document.getElementById("download-schema").addEventListener("click", event => {
+    if (current && current.final) {
+      const name = `${current.session.name}-attempt-${current.final.attempt}.ksy`;
+      Necro.download(name, current.final.schema, "text/plain");
+      saved(event.currentTarget, name);
+    }
   });
-  document.getElementById("download-report").addEventListener("click", () => {
+  document.getElementById("download-report").addEventListener("click", event => {
     if (current && current.final) {
       const payload = { session: current.session, attempt: current.final.attempt, report: current.final.report };
-      Necro.download(`${current.session.name}-report.json`, JSON.stringify(payload, null, 1), "application/json");
+      const name = `${current.session.name}-report.json`;
+      Necro.download(name, JSON.stringify(payload, null, 1), "application/json");
+      saved(event.currentTarget, name);
     }
   });
 

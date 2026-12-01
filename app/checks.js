@@ -1,7 +1,7 @@
 "use strict";
 // The six checks and the pieces of a report, shared by Verification and Results.
 Object.assign(Necro, (() => {
-  const { el, size } = Necro;
+  const { el, size, replay } = Necro;
 
   const CHECKS = [
     ["G1", "Compile", "The schema builds a parser that can also write."],
@@ -23,6 +23,8 @@ Object.assign(Necro, (() => {
     ERROR: "The checks themselves failed. This says nothing about the schema.",
   };
   const FIRST = 5;
+  const SETTLED = new Set(["pass", "fail", "error", "not_run"]);
+
 
   function ledger(list) {
     const rows = {};
@@ -38,15 +40,32 @@ Object.assign(Necro, (() => {
       rows[id] = { li, mark, detail, bar };
     }
 
+    // Checks that settle in the same update are shown one after another, in order.
+    let batch = 0;
+    let batchTimer = null;
+
     function show(id, stage) {
       const row = rows[id];
+      const before = row.li.dataset.status;
       row.li.dataset.status = stage.status;
+      if (before !== stage.status && SETTLED.has(stage.status)) {
+        row.li.style.setProperty("--settle-delay", `${batch * 90}ms`);
+        batch += 1;
+        clearTimeout(batchTimer);
+        batchTimer = setTimeout(() => { batch = 0; }, 0);
+        replay(row.li, "settled");
+      } else if (!SETTLED.has(stage.status)) {
+        row.li.classList.remove("settled");
+      }
       let word = WORDS[stage.status] || stage.status;
       if (stage.status === "running" && stage.total) {
         word = `${stage.done} of ${stage.total}`;
+        row.bar.classList.remove("busy");
         row.bar.style.width = `${(100 * stage.done) / stage.total}%`;
       } else {
-        row.bar.style.width = "0";
+        // Running with no count to show: a sweeping bar says work is under way, nothing more.
+        row.bar.classList.toggle("busy", stage.status === "running");
+        row.bar.style.width = stage.status === "running" ? "" : "0";
       }
       row.mark.textContent = word;
       const lines = stage.detail || [];
@@ -67,6 +86,9 @@ Object.assign(Necro, (() => {
 
     function reset() {
       for (const [id] of CHECKS) show(id, { status: "waiting", detail: [] });
+      const node = list.closest("section");
+      const old = node && node.querySelector(".stamp");
+      if (old) delete old.dataset.verdict;
     }
 
     function showAll(stages) {
@@ -134,7 +156,9 @@ Object.assign(Necro, (() => {
       if (!count) continue;
       const share = (100 * count) / totals.bytes;
       const span = el("span", `c-${name}`);
-      span.style.width = `${share}%`;
+      span.style.width = "0";
+      // Grow to the measured share once the bar is on the page.
+      setTimeout(() => { span.style.width = `${share}%`; }, 40);
       span.title = `${words}: ${share.toFixed(1)}%`;
       bar.append(span);
       parts.push(`${words} ${share.toFixed(1)}%`);
@@ -186,9 +210,12 @@ Object.assign(Necro, (() => {
   }
 
   function stamp(node, verdict) {
+    const fresh = node.hidden || node.dataset.verdict !== verdict;
     node.textContent = verdict;
     node.className = `stamp ${verdict}`;
+    node.dataset.verdict = verdict;
     node.hidden = false;
+    if (fresh) replay(node, "stamp-in");
   }
 
   function download(name, text, type) {

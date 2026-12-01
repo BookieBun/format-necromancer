@@ -106,16 +106,37 @@ footer { margin-top: 60px; border-top: 3px double var(--ink); padding-top: 16px;
 @media (prefers-reduced-motion: reduce) { .byte, .tag { transition: none; } .gap { animation: none; opacity: 0.75; } .wrong { animation: none; opacity: 1; } }
 
 /* ---------- Introduction (Part I) ---------- */
-.kicker { font: 600 0.8rem var(--text); letter-spacing: 0.16em; text-transform: uppercase; color: var(--faded); margin: 0 0 18px; }
-.hero { padding: 64px 0 40px; border-bottom: 3px double var(--ink); }
+.kicker { font: 600 0.8rem var(--text); letter-spacing: 0.16em; text-transform: uppercase; color: var(--faded); margin: 0 0 16px; max-width: none !important; }
+.hero { padding: 52px 0 32px; border-bottom: 3px double var(--ink); }
 .hero h1 { font-size: clamp(3rem, 9vw, 6.2rem); }
-.hero .subtitle { font: italic 400 clamp(1.35rem, 3vw, 1.9rem)/1.25 var(--display); margin: 14px 0 26px; max-width: 30ch; }
-.hero .standfirst { font-size: 1.2rem; line-height: 1.6; max-width: 58ch; }
-.hero .meta { font-size: 0.92rem; color: var(--faded); border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 26px; max-width: none; }
-.contents { display: flex; flex-wrap: wrap; gap: 4px 22px; list-style: none; padding: 14px 0; margin: 0; border-bottom: 1px solid var(--rule); font-size: 0.92rem; }
-.contents a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
-.contents a:hover, .contents a:focus-visible { border-bottom-color: var(--ink); }
-.contents b { font: 400 1rem var(--display); margin-right: 5px; color: var(--faded); }
+.hero .subtitle { font: italic 400 clamp(1.35rem, 3vw, 1.9rem)/1.25 var(--display); margin: 10px 0 22px; max-width: 34ch; }
+.hero .standfirst { font-size: 1.2rem; line-height: 1.6; max-width: 60ch; }
+.hero .meta { font-size: 0.92rem; color: var(--faded); border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 22px; max-width: none; }
+
+/* Contents: a compact table of contents that sticks under the main navigation. */
+:root { --nav-h: 0px; --toc-h: 46px; }
+html { scroll-padding-top: calc(var(--nav-h) + var(--toc-h) + 14px); }
+.toc { position: sticky; top: var(--nav-h); z-index: 40; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.toc.stuck { border-bottom-color: var(--ink); }
+.contents { position: relative; display: flex; flex-wrap: nowrap; gap: 0 18px; list-style: none; padding: 0; margin: 0;
+  overflow-x: auto; scrollbar-width: none; font-size: 0.84rem; white-space: nowrap; }
+.contents::-webkit-scrollbar { display: none; }
+.contents li { flex: none; }
+.contents a { display: inline-block; padding: 13px 0 11px; color: var(--faded); text-decoration: none; border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease; }
+.contents a:hover { color: var(--ink); border-bottom-color: var(--rule); }
+.contents a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; color: var(--ink); }
+.contents a[aria-current="true"] { color: var(--ink); }
+.contents b { font: 400 0.95rem var(--display); margin-right: 5px; color: var(--faded); }
+.contents a[aria-current="true"] b { color: var(--ink); }
+.toc-mark { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--ink); pointer-events: none;
+  transition: transform 0.35s cubic-bezier(.4, 0, .2, 1), width 0.35s cubic-bezier(.4, 0, .2, 1), opacity 0.2s ease; opacity: 0; }
+.toc-mark.on { opacity: 1; }
+/* When the links scroll sideways, the edge with more of them fades out. */
+.toc.more-right .contents { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
+.toc.more-left .contents { -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px); mask-image: linear-gradient(90deg, transparent, #000 56px); }
+.toc.more-left.more-right .contents { -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
+/* Without the script the underline marks a link when it has focus or is hovered, as above. */
 
 .chapter { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 0 18px; padding-top: 58px; }
 .chapter > .num { font: 400 3rem/1 var(--display); color: var(--faded); padding-top: 2px; }
@@ -207,6 +228,29 @@ header.demo-head h2 { font-size: clamp(2.1rem, 5vw, 3.2rem); margin: 0; }
   .hex { font-size: 0.72rem; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px 1px; }
   .reading { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
+
+/* ---------- Motion: restrained, and only where it explains something ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hero > * { animation: rise 0.8s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero > :nth-child(2) { animation-delay: 0.06s; }
+  .hero > :nth-child(3) { animation-delay: 0.14s; }
+  .hero > :nth-child(4) { animation-delay: 0.22s; }
+  .hero > :nth-child(5) { animation-delay: 0.3s; }
+  .toc { animation: rise 0.6s 0.34s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  .reveal { transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+  .reveal:not(.in) { opacity: 0; transform: translateY(14px); }
+  tr.reveal:not(.in) { transform: none; }
+  .hex span { transition: border-color 0.35s ease; transition-delay: calc(var(--b, 0) * 16ms + 0.15s); }
+  .hex.reveal:not(.in) span { border-bottom-color: transparent; }
+  .hex.reveal:not(.in) .f-ptr { background: transparent; }
+  .hex .f-ptr { transition: border-color 0.35s ease, background 0.6s ease 0.9s; }
+  .bar i { transition: opacity 0.25s ease, background 0.25s ease; transition-delay: calc(var(--b, 0) * 18ms + 0.1s); }
+  .bar.reveal:not(.in) i { opacity: 0; }
+  .contents a { transition: color 0.2s ease, border-color 0.2s ease; }
+}
+@media (prefers-reduced-motion: reduce) { .toc-mark { transition: none; } }
 </style>
 </head>
 <body>
@@ -219,7 +263,7 @@ header.demo-head h2 { font-size: clamp(2.1rem, 5vw, 3.2rem); margin: 0; }
   <p class="meta">Research prototype. Every result on this page comes from a recorded run on file formats invented for testing. Nothing here shows that the system can decode unfamiliar real-world formats.</p>
 </header>
 
-<nav aria-label="On this page">
+<nav class="toc" aria-label="On this page">
   <ol class="contents">
     <li><a href="#problem"><b>1</b>The problem</a></li>
     <li><a href="#ai"><b>2</b>Why AI raises the stakes</a></li>
@@ -228,6 +272,7 @@ header.demo-head h2 { font-size: clamp(2.1rem, 5vw, 3.2rem); margin: 0; }
     <li><a href="#applications"><b>5</b>Where it could apply</a></li>
     <li><a href="#trust"><b>6</b>Trustworthy AI</a></li>
     <li><a href="#demonstration"><b>II</b>The demonstration</a></li>
+    <li class="toc-mark" role="presentation" aria-hidden="true"></li>
   </ol>
 </nav>
 
@@ -605,6 +650,114 @@ build();
 draw();
 table();
 window.addEventListener("resize", draw);
+
+// ---------- Contents strip: stays under the main navigation and marks where you are ----------
+(() => {
+  const root = document.documentElement;
+  const nav = document.querySelector(".necro-nav");
+  const toc = document.querySelector(".toc");
+  if (!toc) return;
+  const strip = toc.querySelector(".contents");
+  const mark = toc.querySelector(".toc-mark");
+  const links = [...toc.querySelectorAll("a[href^='#']")];
+  const targets = links.map(a => document.getElementById(a.getAttribute("href").slice(1)));
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let navHeight = 0;
+  let current = -1;
+
+  function measure() {
+    navHeight = nav && getComputedStyle(nav).position === "sticky" ? nav.offsetHeight : 0;
+    root.style.setProperty("--nav-h", `${navHeight}px`);
+    root.style.setProperty("--toc-h", `${toc.offsetHeight}px`);
+    place(current);
+  }
+
+  function place(index) {
+    if (!mark) return;
+    if (index < 0) { mark.classList.remove("on"); return; }
+    const a = links[index];
+    mark.style.width = `${a.offsetWidth}px`;
+    mark.style.transform = `translateX(${a.offsetLeft}px)`;
+    mark.classList.add("on");
+  }
+
+  function setCurrent(index) {
+    if (index === current) return;
+    current = index;
+    links.forEach((a, i) => (i === index ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    place(index);
+    if (index >= 0 && strip.scrollWidth > strip.clientWidth + 1) {
+      const a = links[index];
+      strip.scrollTo({ left: a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" });
+    }
+  }
+
+  function update() {
+    const line = navHeight + toc.offsetHeight + 24;
+    let index = -1;
+    targets.forEach((target, i) => { if (target && target.getBoundingClientRect().top <= line) index = i; });
+    if (index >= 0 && innerHeight + scrollY >= root.scrollHeight - 2) index = targets.length - 1;
+    setCurrent(index);
+    toc.classList.toggle("stuck", scrollY > 0 && toc.getBoundingClientRect().top <= navHeight + 0.5);
+    edges();
+  }
+
+  function edges() {
+    toc.classList.toggle("more-left", strip.scrollLeft > 4);
+    toc.classList.toggle("more-right", strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 4);
+  }
+  strip.addEventListener("scroll", edges, { passive: true });
+
+  // At most every 60 ms while scrolling, plus once when it stops.
+  let last = 0;
+  let trailing = null;
+  function soon() {
+    const now = performance.now();
+    clearTimeout(trailing);
+    trailing = setTimeout(update, 80);
+    if (now - last > 60) { last = now; update(); }
+  }
+  addEventListener("scroll", soon, { passive: true });
+  addEventListener("resize", () => { measure(); soon(); });
+  if (document.fonts) document.fonts.ready.then(() => { measure(); update(); });
+  measure();
+  update();
+})();
+
+// ---------- Reveal sections as they come into view ----------
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const groups = ".rule-list > li, .flow > li, .checks6 > li, .apps > div, .verdicts > div, .evidence tbody tr, .extends > li, .contrast > div";
+  const blocks = ".chapter > .num, .chapter .body > *, .part, .demo-head > *, main > section:not(.chapter) > h2, " +
+    "main > section:not(.chapter) > p, main > section:not(.chapter) > .scroll, main > section:not(.chapter) > ul, " +
+    ".plate, ol.stages, main > section pre, .fig > .hex, .fig .bar, .fig figcaption, .hex-key";
+  const chosen = new Set();
+  for (const item of document.querySelectorAll(groups)) {
+    const siblings = [...item.parentElement.children];
+    item.style.setProperty("--i", Math.min(siblings.indexOf(item), 8));
+    chosen.add(item);
+  }
+  for (const item of document.querySelectorAll(blocks)) {
+    if (item.matches(groups) || item.querySelector(groups)) continue;
+    chosen.add(item);
+  }
+  document.querySelectorAll(".hex span, .bar i").forEach((cell, index, all) => {
+    cell.style.setProperty("--b", [...cell.parentElement.children].indexOf(cell));
+  });
+  const watcher = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("in");
+      watcher.unobserve(entry.target);
+    }
+  }, { rootMargin: "0px 0px -8% 0px" });
+  for (const item of chosen) {
+    // Anything already on screen stays put, so nothing blinks out on load.
+    if (item.getBoundingClientRect().top < innerHeight) continue;
+    item.classList.add("reveal");
+    watcher.observe(item);
+  }
+})();
 </script>
 </body>
 </html>
