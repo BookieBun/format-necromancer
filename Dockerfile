@@ -38,4 +38,5 @@ RUN useradd --system --no-create-home necro
 USER necro
 ENV PYTHONDONTWRITEBYTECODE=1 NECRO_ALLOWED_HOSTS=""
 EXPOSE 8080
-CMD ["sh", "-c", "exec python serve.py --judge --host 0.0.0.0 --port 8080 --no-browser --allowed-host \"${NECRO_ALLOWED_HOSTS}\""]
+# RENDER_EXTERNAL_HOSTNAME is set by Render to the service's public name; elsewhere it is empty.
+CMD ["sh", "-c", "exec python serve.py --judge --host 0.0.0.0 --port 8080 --no-browser --allowed-host \"${NECRO_ALLOWED_HOSTS},${RENDER_EXTERNAL_HOSTNAME}\""]

@@ -1,0 +1,13 @@
+# Render Blueprint for the judges' version (shipped schemas and recorded runs only).
+# Render builds the same Dockerfile that .github/workflows/checks.yml builds and probes.
+services:
+  - type: web
+    name: format-necromancer
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    autoDeploy: false
+    envVars:
+      # Render routes traffic to this port; the container listens on it.
+      - key: PORT
+        value: "8080"

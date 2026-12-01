@@ -19,7 +19,8 @@ jobs:
       - name: Start it read-only, as an unprivileged user
         run: |
           docker run -d --name judge --read-only --tmpfs /tmp -p 8080:8080 \
-            -e NECRO_ALLOWED_HOSTS=judges.example.org format-necromancer
+            -e NECRO_ALLOWED_HOSTS=judges.example.org -e RENDER_EXTERNAL_HOSTNAME=render.example.org \
+            format-necromancer
           for i in $(seq 1 60); do
             curl -fsS -H "Host: localhost:8080" http://localhost:8080/api/state >/dev/null && break
             sleep 2
@@ -30,6 +31,7 @@ jobs:
         run: |
           python3 tools/smoke_judge.py http://localhost:8080 --run-check
           python3 tools/smoke_judge.py http://localhost:8080 --host judges.example.org
+          python3 tools/smoke_judge.py http://localhost:8080 --host render.example.org
       - name: Server log
         if: always()
         run: docker logs judge
