@@ -86,8 +86,8 @@
     }
     if (!data.last_attempt) {
       summary.replaceChildren(document.createTextNode(`Session ${s.name}: nothing has been submitted yet. `));
-      const link = el("a", "", "Start the agent");
-      link.href = "/agent";
+      const link = el("a", "", data.judge ? "Choose one of the recorded agent runs (kiro-rlq-1 to 4)" : "Start the agent");
+      link.href = data.judge ? "/samples" : "/agent";
       summary.append(link, document.createTextNode("."));
       return;
     }

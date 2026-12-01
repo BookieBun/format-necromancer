@@ -291,7 +291,7 @@ class App:
                     continue
                 log.append({"time": entry.get("time", "")[11:19], "tool": entry.get("tool"), "ok": entry.get("ok"),
                             "arguments": entry.get("arguments") or {}, "result": (entry.get("result") or "")[:400]})
-        return {"session": _describe(session), "attempts": attempts, "log": log}
+        return {"session": _describe(session), "attempts": attempts, "log": log, "judge": self.judge}
 
     def final_state(self):
         session = self.session()
@@ -302,7 +302,7 @@ class App:
             return {"session": _describe(session), "job": self.job_view(job),
                     "last_attempt": int(attempts[-1].name) if attempts else None,
                     "heldout": len(session.manifest["heldout"]), "final": None}
-        result = {"session": _describe(session), "job": self.job_view(job) if job else None,
+        result = {"session": _describe(session), "judge": self.judge, "job": self.job_view(job) if job else None,
                   "last_attempt": int(attempts[-1].name) if attempts else None,
                   "heldout": len(session.manifest["heldout"]), "final": None}
         final_path = session.path / "final.json"

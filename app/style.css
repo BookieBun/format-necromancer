@@ -214,3 +214,5 @@ pre.schema { max-height: 32em; }
 /* The judges' version: shipped schemas and recorded runs only. */
 .judge-mode [data-full-only] { display: none !important; }
 .judge-banner { margin: 0 0 1.5em; padding: .6em 0; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; font-size: .92em; }
+.judge-only { display: none; }
+.judge-mode .judge-only { display: block; }

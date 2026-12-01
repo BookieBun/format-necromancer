@@ -4,6 +4,8 @@ A verification gate for [Kaitai Struct](https://kaitai.io/) schemas proposed fro
 
 **Status: early.** All six stages run. Stage G6 was designed with a known failure on the first invented test format in view. On two further invented formats, each tested with the gate frozen beforehand, it could not accept the correct schema: the second counts offsets in blocks (since supported), and the third made the gate crash (since fixed). The third is still `UNTESTABLE`. The gate has accepted a correct schema only for formats it was built or adjusted for.
 
+**Try it:** https://format-necromancer.onrender.com is the judges' version: the example schemas run live through all six checks, and the four recorded agent runs can be read. It accepts no uploads. On the free plan it sleeps when idle, so the first visit can take about a minute.
+
 ## Checks
 
 | Stage | Passes when |

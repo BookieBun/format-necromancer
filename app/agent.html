@@ -21,7 +21,8 @@
 <section aria-labelledby="run-title">
   <h2 id="run-title">This run</h2>
   <p id="summary" class="quiet">Loading…</p>
-  <div id="start" hidden>
+  <p class="judge-only">The four recorded Kiro runs are sessions <code>kiro-rlq-1</code> to <code>kiro-rlq-4</code>. Choose one under <a href="/samples">Samples</a>, Earlier sessions.</p>
+  <div id="start" hidden data-full-only>
     <p>The agent runs in Kiro. Open a new PowerShell window in the <code>format-necromancer</code> folder and start it:</p>
     <pre class="command">kiro-cli chat --v3 --agent schema-proposer</pre>
     <p>Then ask it: <code>Infer the schema for the current samples.</code></p>
