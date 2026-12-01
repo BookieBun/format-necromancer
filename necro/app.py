@@ -34,6 +34,7 @@ MAX_FILES = 200
 MAX_UPLOAD = 64 * 1024 * 1024
 HEAD_BYTES = 16
 COOKIE = "necro_session"
+MAX_JUDGE_CHECKS = 300  # per session in the judges' version, so a public copy cannot fill its disk
 SHOWN_DETAIL = 40
 STATIC = {"style.css": "text/css", "nav.css": "text/css", "app.js": "text/javascript",
           "checks.js": "text/javascript", "samples.js": "text/javascript", "verify.js": "text/javascript",
@@ -365,6 +366,8 @@ class App:
             folder = session.path / "checks"
             folder.mkdir(exist_ok=True)
             number = len(list(folder.glob("[0-9]*"))) + 1
+            if self.judge and number > MAX_JUDGE_CHECKS:
+                raise AppError("this public copy has run enough checks for this session; reload it later", 429)
             check = folder / f"{number:02d}"
             check.mkdir()
             (check / "schema.ksy").write_text(schema, encoding="utf-8", newline="\n")

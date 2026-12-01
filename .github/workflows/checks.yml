@@ -1,0 +1,59 @@
+name: checks
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  judge-image:
+    name: Build and probe the judges' container
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t format-necromancer .
+      - name: Start it read-only, as an unprivileged user
+        run: |
+          docker run -d --name judge --read-only --tmpfs /tmp -p 8080:8080 \
+            -e NECRO_ALLOWED_HOSTS=judges.example.org format-necromancer
+          for i in $(seq 1 60); do
+            curl -fsS -H "Host: localhost:8080" http://localhost:8080/api/state >/dev/null && break
+            sleep 2
+          done
+          docker exec judge id
+          docker logs judge
+      - name: Probe it from outside
+        run: |
+          python3 tools/smoke_judge.py http://localhost:8080 --run-check
+          python3 tools/smoke_judge.py http://localhost:8080 --host judges.example.org
+      - name: Server log
+        if: always()
+        run: docker logs judge
+
+  tests:
+    name: Test suite on Linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install the Kaitai Struct compiler and runtime
+        run: |
+          mkdir -p .tools && cd .tools
+          curl -fsSLo kaitai-struct-compiler-0.11.zip https://github.com/kaitai-io/kaitai_struct_compiler/releases/download/0.11/kaitai-struct-compiler-0.11.zip
+          echo "ff89389d9dc9e770d78a24af328763cb1f8e7b31ce7766c9edf10669a060f2a2  kaitai-struct-compiler-0.11.zip" | sha256sum -c -
+          unzip -q kaitai-struct-compiler-0.11.zip
+          pip download --no-deps --only-binary=:all: --dest . kaitaistruct==0.11
+          echo "5c6ce79177b4e193a577ecd359e26516d1d6d000a0bffd6e1010f2a46a62a561  kaitaistruct-0.11-py2.py3-none-any.whl" | sha256sum -c -
+      - name: Run the tests
+        run: python -m unittest discover -s tests -t . -v

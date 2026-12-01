@@ -119,7 +119,9 @@ Only this version may listen on another address, and only for Host names you lis
 python serve.py --judge --host 0.0.0.0 --port 8080 --allowed-host judges.example.org
 ```
 
-The example schemas still run as generated code under the time and memory limits, which are not a sandbox. The `Dockerfile` builds this version as an unprivileged container with a read-only file system; it has not yet been built or run, because Docker was not available where it was written.
+The example schemas still run as generated code under the time and memory limits, which are not a sandbox. Each session accepts at most 300 checks. The `Dockerfile` builds this version as an unprivileged container meant to run with a read-only file system.
+
+`python tools/smoke_judge.py URL [--run-check]` probes a running judges' version from outside: the recorded runs are there, uploads, pasted schemas, judging, unlisted Host names and requests without the page token are refused, and (with `--run-check`) a shipped schema runs through all six checks. `.github/workflows/checks.yml` builds the container, starts it read-only and runs this probe against it, and runs the test suite on Linux.
 
 `runs/` is made by `python tools/export_runs.py SESSION...`, which copies a finished session's record without its sample files and replaces local paths, the user name and e-mail addresses.
 
