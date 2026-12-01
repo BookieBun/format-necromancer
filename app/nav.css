@@ -23,4 +23,4 @@
 .necro-nav li a:hover { border-bottom-color: #a9b4ae; }
 .necro-nav li a[aria-current="page"] { border-bottom-color: #f3f5f1; font-weight: 600; }
 .necro-nav a:focus-visible { outline: 2px solid #f3f5f1; outline-offset: 3px; }
-@media (max-width: 420px) { .necro-nav-inner { padding: 0 16px; } .necro-nav ul { gap: 16px; } }
+@media (max-width: 420px) { .necro-nav-inner { padding: 0 16px; } .necro-nav ul { gap: 0 14px; flex-wrap: wrap; } .necro-nav li a { padding: 8px 0 8px; } }
