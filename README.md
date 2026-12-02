@@ -6,6 +6,22 @@ A verification gate for [Kaitai Struct](https://kaitai.io/) schemas proposed fro
 
 **Try it:** https://format-necromancer.onrender.com is the judges' version: the example schemas run live through all six checks, and the four recorded agent runs can be read. It accepts no uploads. On the free plan it sleeps when idle, so the first visit can take about a minute.
 
+## How Kiro was used
+
+Kiro was used as part of the project's development and verification workflow, not simply as a code-completion tool. The project includes a tracked `.kiro/` directory containing the specifications, steering files, agent configuration, prompt materials, hooks and the task briefs used during development.
+
+Kiro contributed to several parts of the project:
+
+- **Specifications and planning:** Kiro wrote the spec in `.kiro/specs/verification-integrity/` (requirements, design and tasks) defining the coverage report, the verdict cap, format-aware perturbation and truthful reporting.
+- **Steering:** `.kiro/steering/verification-integrity.md` set the project's coverage and reporting rules as context and constraints for agent work.
+- **Hooks and automation:** Kiro wrote `tools/verify_saved_schema.py`, the script behind the hook in `.kiro/hooks/verify-schema-on-save.json`. The hook was tested within Kiro: it fired on a saved schema, ran the verification checks and wrote a verdict file next to it.
+- **Verification infrastructure:** Kiro implemented part of the coverage measurement (the coverage summary, raw-field analysis and their tests).
+- **Agent experiments:** Four recorded agent runs were conducted through Kiro against the RLQ sample format (see [Let an agent propose a schema](#let-an-agent-propose-a-schema)). None is accepted under the current checks. The runs exposed weaknesses in schema proposals and informed later improvements to the verification gate.
+
+Kiro-generated implementation work was reviewed and tested, with corrections and refinements made during development. The final code passes the project's automated test suite.
+
+The `.kiro/` directory is included in the repository so judges can inspect the specifications, steering, hooks and supporting development artifacts directly.
+
 ## Checks
 
 | Stage | Passes when |
