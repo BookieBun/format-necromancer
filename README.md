@@ -173,7 +173,7 @@ Runs the gate on the first invented format and writes `demo/site/index.html`, a 
 python -m unittest discover -s tests -t .
 ```
 
-About forty minutes (102 tests). `tests/fixtures/rlq` holds one invented format: sound schemas (`schemas/`), schemas built to cheat the checks (`cheats/`), and files with padding gaps (`gaps/`). `tests/fixtures/pinfold` holds a second invented format with block offsets, and `tests/fixtures/gloomspire` a third.
+About forty minutes (104 tests). `tests/fixtures/rlq` holds one invented format: sound schemas (`schemas/`), schemas built to cheat the checks (`cheats/`), and files with padding gaps (`gaps/`). `tests/fixtures/pinfold` holds a second invented format with block offsets, and `tests/fixtures/gloomspire` a third.
 
 ## License
 
